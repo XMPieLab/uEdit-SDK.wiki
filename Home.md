@@ -28,3 +28,9 @@ uEdit supports the following features:
     * Document can be completely manipulated programatically
     * Application view can be adapted using javascipt and preset options
     * Document changes and user interaction can be easily detected and reflected in host Application GUI
+
+
+## Documentation references
+
+Use these links to get information about uEdit:
+- [[Getting Started]] - how to setup uEdit and use its basic capabilities
