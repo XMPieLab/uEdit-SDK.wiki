@@ -1,4 +1,4 @@
-uEdit is implemented as a [jQuery](http://jquery.com/) plugin that transforms a plain HTML DIV element to a document Editor. You can assign uEdit to one or more DIVs, depending on how many editors you want on your page. Once it is setup you can create or load documents to it and the viewer of the webpage can edit this document.
+uEdit is implemented as a [jQuery](http://jquery.com/) plugin that transforms a plain HTML DIV element to a document Editor. You can assign uEdit to one or more DIVs, depending on how many editors you want on your page. Once it is setup you can create or load documents to it.
 
 This chapter will follow the steps for the initial setup of uEdit. 
 
@@ -66,11 +66,12 @@ $(document).ready(function()
 
 The call to `UEdit` was provided with the width and height required for the uEdit main canvas - 700 X 500. There are other options that you can place in the parameter passed to uEdit. They are discussed in the uEdit object reference.
 
-At this point you should see a large Gray area in your web page. In [[Setting Up Documents]] we will see how you would load a document or create a new one.   
+Done!     
+At this point you should see a large Gray area in your web page. Continue to [[Setting Up Documents]] to see how to create a new document in uEdit or load a XLIM file to it.
 
 # A ready example
 
-You can review an example following these first steps in [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/uEdit%20Setup). To review it working just download the sample folder contents, place the uEdit folder in it and double click the index.html page
+You can review an example following these first steps in [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/uEdit%20Setup). To review it working just download the sample folder contents, place the uEdit folder in it and double click the index.html page.
 
 
 # Notes about 3rd party libraries usage
