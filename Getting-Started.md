@@ -46,3 +46,22 @@ In order for internet explorer to show special cursors used in uEdit you should 
 ```
 
 in each of the class definitions, make sure that the first url (there are two), defines the path to the rotate.cur,link.cur, lock.cur relative to the html page showing uEdit.
+
+## Plug uEdit to a page DIV
+
+Hooking a DIV with uEdit is done in the same manner as other jQuery plugins, using the UEdit jQuery plugin function. For example, assume that you have a DIV with with the id of `uedit-control`:    
+
+```javascript
+$(document).ready(function()
+{
+	$('#uedit-control').UEdit({
+                                width:700, 
+                                height:500
+                            });
+
+});
+```
+
+The call to `UEdit` was provided with the width and height required for the uEdit main canvas - 700 X 500. There are other options. They are discussed in the uEdit object reference.
+
+At this point you should see a large Gray area in your web page. In [[Setting Up Documents]] we will see how you would load a document or create a new one.
