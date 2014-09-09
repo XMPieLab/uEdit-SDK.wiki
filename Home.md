@@ -33,5 +33,5 @@ uEdit supports the following features:
 ## Documentation references
 
 Use these links to get information about uEdit:
-- [[Getting Started]] - how to setup uEdit and use its basic capabilities
+- [[uEdit Setup]] - how to setup a web page with uEdit
 - TBD
