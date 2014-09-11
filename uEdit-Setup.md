@@ -29,7 +29,7 @@ In the webpage that is intended to display uEdit, perform the following steps:
 <script src="UEdit/UEdit/output/UEdit.min.js"></script>
 ```
 
-## Setup cursor references
+## Setup Cursor References
 
 In order for Internet Explorer to show special cursors used in uEdit, you should include the following definitions in your website style sheet:    
 ```css
