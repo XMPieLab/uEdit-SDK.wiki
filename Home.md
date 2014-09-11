@@ -11,26 +11,26 @@ uEdit supports the following features:
 * JQuery plugin, easily embedded in your web page when attaching to a plain DIV
 * Simple to use main canvas, interactive with touch, mouse and keyboard
 * Full WYSIWYG with XMPie XLIM Format
-    * Support of all XLIM elements (but tables)
+    * Support of all XLIM elements (excluding tables)
     * Text composition is identical to XLIM composition engine
-    * uEdit can use any font that XLIM engine can use
+    * uEdit can use any font supported by the XLIM engine
     * Can be integrated with uProduce for fetching documents, fonts, images and ADOR preview data
 * Full XMPie dynamic document preview
-    * ADORs population (Text, Image, Visibility etc.). Especially - Rich text import
+    * ADORs population (Text, Image, Visibility, etc.). Especially - Rich text import
     * Automatic copy fitting and auto-flow for text
     * Automatic image fitting
-    * Easily switch between preview and default views, browse between records
+    * Easy switch between preview and default views, browsing between records
 * Undo/Redo, Zoom, Go to page
 * Lock elements for editing
 * Rich text editor mode, allowing to create XNIP segments for text and text file ADORs
 * Comprehensive API:
     * Javascript controlled
     * Document can be completely manipulated programatically
-    * Application view can be adapted using javascipt and preset options
-    * Document changes and user interaction can be easily detected and reflected in host Application GUI
+    * Application view can be adapted using JavaScipt and preset options
+    * Document changes and user interaction can be easily detected and reflected in the host application GUI
 
 
-## Documentation references
+## **Documentation references**
 
 Use these links to get information about uEdit:
 - [[uEdit Setup]] - how to setup a web page with uEdit
