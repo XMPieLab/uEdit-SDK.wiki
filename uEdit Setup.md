@@ -29,7 +29,7 @@ In the webpage that is intended to display uEdit, perform the following steps:
 <script src="UEdit/UEdit/output/UEdit.min.js"></script>
 ```
 
-**## Setup cursor references**
+## Setup cursor references
 
 In order for Internet Explorer to show special cursors used in uEdit, you should include the following definitions in your website style sheet:    
 ```css
@@ -49,7 +49,7 @@ In order for Internet Explorer to show special cursors used in uEdit, you should
 
 In each of the class definitions, make sure that the first URL address (there are two), defines the path to the rotate.cur,link.cur, lock.cur relative to the html page showing uEdit.
 
-**## Plug uEdit to a DIV**
+## Plug uEdit to a DIV
 
 Hooking a DIV with uEdit is done in the same manner as with other jQuery plugins, using the `UEdit` jQuery plugin function. For example, assume that you have a DIV with the id `uedit-control`:    
 
@@ -74,7 +74,7 @@ At this point you should see a large gray area in your web page. Continue to [[S
 You can review an example following these first steps in [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/uEdit%20Setup). To see how it works, just download the sample folder contents, place the uEdit folder in it and double-click the index.html page.
 
 
-**# Notes about 3rd party libraries usage**
+# Notes about 3rd party libraries usage
 
 uEdit uses jQueryUI and a minimal version of Bootstrap in its implementation. If you want to use jQuery UI or Bootstrap if your site independently of uEdit, there are some items that should be handled:
 
