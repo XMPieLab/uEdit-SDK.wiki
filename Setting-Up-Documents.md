@@ -73,8 +73,108 @@ Note that once uEdit is associated with a document you can access this document 
 
 # Load a document
 
-## basic
+uEdit has a parser that can create UEditDocument objects from XLIM files. You can therefore load uEdit with a document by providing XLIM content to it. Simply call uEdit `setupFromXLIM` method where the input is the content of a XLIM file, and the file will be loaded to uEdit.
+
+## basic loading
+
+The following provides a basic code example:
+
+```javascript
+$.ajax({
+    url: './document/basic.xlim',
+    beforeSend: function (xhr) { xhr.overrideMimeType('text/xml;'); },
+    async: true,
+    dataType: "text",
+    success: function (data, status,xhr) {
+        if (!xhr.responseText)
+        	return; 
+
+
+        setupContentReferences();
+	    $(uEditObject()).one('documentReady',
+	                        function() {
+	                        		uEditObject().fitToPage();
+	                                    });
+        uEditObject().setupFromXLIM(xhr.responseText);
+    }
+});
+```
+
+The code loads the file at `./document/basic.xlim` to uEdit, by using the ajax implementation in jQuery to get its content. `$.ajax` is used and not `$.get` to assert that the mime type of the document is XML, to overcome an issue in Firefox XML parser.
+
+the `$.ajax` success handler uses `setupFromXLIM` with the response text. Prior to that it does two other things:
+
+1. `setupContentReferences` is called. This method should setup any references to external files that the document uses. This will include fonts and images. The UEditDocument uses the XLIM names to name documents and fonts, however they must be mapped to actual files in order to be used. In this method (in the example), the relevant associations for the loaded XLIM file are defined. Setting up references will be discussed  later in [[Referring to document Resources]].
+2. `documentReady` event handler is setup to fit the document using `fitToPage`, as it was with the case of document creation. The event handler is setup using the jQuery representation of the uEdit object and the standard `.one` jQuery function, to setup a one-time handler.
+
+As with the case of a setting up the document directly, then once a document is associated it is possible to access it via uEdit `getDocument` method.
 
 ## custom loading
+
+By default uEdit displays a progress indicator while setting up the document. You can decide that you want a different loading experience.
+
+To turn off uEdit basic loading use the `showProgressOnRead` option when creating uEdit:
+
+```javascript
+$('#uedit-control').UEdit({
+                                width:700, 
+                                height:500,
+                                showProgressOnRead:false                                
+                            });
+```
+
+Now you can determine whatever loading experience the you want to have.
+For this you can use the documentReady and documentReadProgress events, the former is triggered when the document is ready in the view, and the latter is triggered while in the loading process. documentReadProgress event handler provides a simple current-to-total indication through it handler which looks like this:
+
+```javascript
+function(inEvent,inProgress,inTotal) {}
+```
+
+inProgress/inTotal should provide a fraction that determines the relative loading process.
+
+While creating a custom loading experience it is also possible to use uEdit internal progress dialog. The following methods are available in uEdit:
+
+1. startProgressDialog(inTitle) - shows progress dialog, with the title provided as input.
+2. updateProgress(inPercent) - sets up the current progress shown in the dialog. values are between 0 and 100.
+3. updateProgressTitle(inTitle) - modify the progress dialog title.
+4. hideProgressDialog() - hides the progress dialog.
+
+The following shows the above loading code modified to use a custom loading experience so that the progress dialog loads before the initial ajax command:
+
+```javascript
+// show progress
+uEditObject().startProgressDialog("Loading XLIM Document...");
+
+$.ajax({
+    url: './document/basic.xlim',
+    beforeSend: function (xhr) { xhr.overrideMimeType('text/xml;'); },
+    async: true,
+    dataType: "text",
+    success: function (data, status,xhr) {
+        if (!xhr.responseText)
+        	return; 
+
+        // update progress dialog to reflect move to setting up
+        uEditObject().updateProgressTitle("Setting up uEdit...");
+        // initial progress at this stage is 50
+        uEditObject().updateProgress(50);
+
+        setupContentReferences();
+	    $(uEditObject()).on('documentReadProgress',
+	                        function(inEvent,inProgress,inTotal) {
+                                            // use the event handler to update the progress
+	                                        uEditObject().updateProgress(50 + inProgress*50 /inTotal);
+	                                    });
+
+	    $(uEditObject()).one('documentReady',
+	                        function() {
+	                        		uEditObject().fitToPage();
+                                    // hide progress dialog when done
+	                        		uEditObject().hideProgressDialog();
+	                                    });
+        uEditObject().setupFromXLIM(xhr.responseText);
+    }
+});
+```
 
 # Save a document
