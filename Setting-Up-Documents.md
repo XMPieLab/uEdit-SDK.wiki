@@ -5,9 +5,9 @@ The document object is of the type of `UEditDocument`. You can provide such an o
 1. Create a `UEditDocument` and its content programmatically. Then associate uEdit with this document.
 2. Provide XLIM file content to uEdit. uEdit will then parse the XLIM file content to create a `UEditDocument` and set it up.
 
-XLIM is XMPie file format that is used to describe a document. It derives its capabilities from those of an Adobe InDesign document with the addition of XMPie variable data. It is described in an XML format. XMPie uProduce can be used to store such files, as well as use them to generate print output file (PS, PDF, etc.). XLIM file format fully describes `UEditDocument` object and vice versa.
+XLIM is XMPie file format that is used to describe a document. It derives its capabilities from Adobe InDesign document with the addition of XMPie variable data. It is described in an XML format. XMPie uProduce can be used to store such files, as well as use them to generate print output file (PS, PDF, etc.). XLIM file format fully describes `UEditDocument` object and vice versa.
 
-Once loaded, the web site user can now edit the document. Any action performed on the uEdit canvas is translated to a manipulation of the associated `UEditDocument` object to reflect it. Any programmatic change to the document is reflected in the uEdit canvas. When done, you can save the document to a XLIM file, so that it may be later provided to XMPie uProduce for storing or print file production.
+Once loaded, the web site user can now edit the document. Any action performed on the uEdit canvas is translated to a manipulation of the associated `UEditDocument` object to reflect it. Any programmatic change to the document is reflected in the uEdit canvas. When done, you can save the document to a XLIM file, so that it may later be provided to XMPie uProduce for storing or print file production.
 
 The following describes how to create, load and save documents with uEdit.
 
