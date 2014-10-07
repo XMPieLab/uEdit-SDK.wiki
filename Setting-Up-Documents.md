@@ -69,6 +69,15 @@ uEditObject().fitToPage();
 
 The above code sets up an A4 document in uEdit. The 2nd line makes sure that the first page appears in uEdit and that it is zoomed so that the page fits the uEdit canvas.
 
+`uEditObject` function is defined to fetch the UEdit data object from the html control on which was setup uEdit initially. like this:
+
+```javascript
+function uEditObject()
+{
+	return $('#uedit-control').data('UEdit');
+}
+```
+
 Note that once uEdit is associated with a document you can access this document object via uEdit `getDocument` method.
 
 # Load a document
