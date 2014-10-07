@@ -63,7 +63,7 @@ This creates an empty document that's ready for adding more pages and boxes and 
 To setup such a document with uEdit simply use uEdit 'setupDocument' method, as in this example:
 
 ```javascript
-uEditObject().setupDocument(createEmptyDocument(595,842));`
+uEditObject().setupDocument(createEmptyDocument(595,842));
 uEditObject().fitToPage();
 ```
 
@@ -178,3 +178,13 @@ $.ajax({
 ```
 
 # Save a document
+
+At any given point in time, you can save the document to a XLIM file using uEdit `writeToXLIM(inSyncWrite)` method.   
+The parameter for the function determines whether writing is a synchronous action or not.
+If it is true, than the return value of the function is a XLIM string that you can use now with uProduce (or with later loading back into uEdit.   
+
+false should be passed if you want to provide a progress experience for the saving part. In that case use the following uEdit jQuery events as part of the code:
+1. `documentWriteProgress(event,inProgress,inTotal)` - like its `documentReadProgress` counterpart, provides progress indication on the saving process
+2. `documentWritten(event,inDocumentInXLIM)` - triggered when the xlim content is ready, inDocumentInXLIM will have the ready string.
+
+Note that most of the times saving a XLIM document is a very quick action. Hence, as oppose to loading a document, it makes sense to use the sync version, and there is no need for progress indication.
