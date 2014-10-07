@@ -52,15 +52,15 @@ The code does the following:
 1. Initialize a `UEditDocument` object by calling `new UEditDocument()`.
 2. Create a spread master object (`new UEditMaster()`). A master is associated to the document spreads (page containers) and determines their page width, height and margins. The example sets it up with the input page width and height and then adds it to the document using 'addMaster'. Since it is the first (and only) master, later spread additions will use it as a default master.
 3. Insert a new spread using `insertSpread(new UEditSpread(),0)`. The 2nd parameter implies the position to insert the spread to.
-4. To this spread insert a new page with `insertPage(new UEditPage(),0)`. Note that accessing a document spreads array is done using its `spreads` member. The page dimensions are setup by its inclusion in the spread, which by default associated to the master object defined earlier in (2).
-5. Create a single layer to the document. layers are cross-page objects that define z-order hierarchy and may be turned on and off. Any content (box) in a page is associated with a layer in addition to being contained in a page. This means that when a layer is turned off, the content becomes hidden. The document Runs a layer list accessible via its `layers` array. Adding a layer to the document is done with `insertLayer` which accepts a layer object and a position index.
+4. To this spread insert a new page with `insertPage(new UEditPage(),0)`. Note that accessing a document spreads array is done using its `spreads` member. The page dimensions are setup by its inclusion in the spread, which by default is associated to the master object defined earlier in (2).
+5. Create a single layer to the document. Layers are cross-page objects that define z-order hierarchy and may be turned on and off. Any content (box) in a page is associated with a layer in addition to being contained in a page. This means that when a layer is turned off, the content becomes hidden. The document runs a layer list accessible via its `layers` array. Adding a layer to the document is done with `insertLayer` which accepts a layer object and a position index.
 
 This creates an empty document that's ready for adding more pages and boxes and so on and so forth.
 
 
 ## Associate to uEdit
 
-To setup such a document with uEdit simply use uEdit 'setupDocument' method, as in this example:
+To setup such a document with uEdit simply use uEdit `setupDocument` method, as in this example:
 
 ```javascript
 uEditObject().setupDocument(createEmptyDocument(595,842));
@@ -82,7 +82,7 @@ Note that once uEdit is associated with a document you can access this document 
 
 # Load a document
 
-uEdit has a parser that can create UEditDocument objects from XLIM files. You can therefore load uEdit with a document by providing XLIM content to it. Simply call uEdit `setupFromXLIM` method where the input is the content of a XLIM file, and the file will be loaded to uEdit.
+uEdit has a parser that can create `UEditDocument` objects from XLIM files. You can therefore load uEdit with a document by providing XLIM content to it. Simply call uEdit `setupFromXLIM` method where the input is the content of a XLIM file, and the file will be loaded to uEdit.
 
 ## basic loading
 
@@ -122,7 +122,7 @@ As with the case of a setting up the document directly, then once a document is 
 
 By default uEdit displays a progress indicator while setting up the document. You can decide that you want a different loading experience.
 
-To turn off uEdit basic loading use the `showProgressOnRead` option when creating uEdit:
+To turn off uEdit default progress dialog behavior use the `showProgressOnRead` option when creating uEdit:
 
 ```javascript
 $('#uedit-control').UEdit({
@@ -132,8 +132,7 @@ $('#uedit-control').UEdit({
                             });
 ```
 
-Now you can determine whatever loading experience the you want to have.
-For this you can use the documentReady and documentReadProgress events, the former is triggered when the document is ready in the view, and the latter is triggered while in the loading process. documentReadProgress event handler provides a simple current-to-total indication through it handler which looks like this:
+To implement your custom behavior you can use the `documentReady` and `documentReadProgress` events, the former is triggered when the document is ready in the view, and the latter is triggered while in the loading process. `documentReadProgress` event handler provides a simple current-to-total indication through its handler which looks like this:
 
 ```javascript
 function(inEvent,inProgress,inTotal) {}
@@ -143,10 +142,10 @@ inProgress/inTotal should provide a fraction that determines the relative loadin
 
 While creating a custom loading experience it is also possible to use uEdit internal progress dialog. The following methods are available in uEdit:
 
-1. startProgressDialog(inTitle) - shows progress dialog, with the title provided as input.
-2. updateProgress(inPercent) - sets up the current progress shown in the dialog. values are between 0 and 100.
-3. updateProgressTitle(inTitle) - modify the progress dialog title.
-4. hideProgressDialog() - hides the progress dialog.
+1. startProgressDialog(inTitle) - Shows progress dialog, with the title provided as input.
+2. updateProgress(inPercent) - Sets up the current progress value shown in the dialog. values are between 0 and 100.
+3. updateProgressTitle(inTitle) - Modify the progress dialog title.
+4. hideProgressDialog() - Hides the progress dialog.
 
 The following shows the above loading code modified to use a custom loading experience so that the progress dialog loads before the initial ajax command:
 
