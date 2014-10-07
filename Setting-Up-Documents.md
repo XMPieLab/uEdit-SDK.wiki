@@ -142,10 +142,10 @@ inProgress/inTotal should provide a fraction that determines the relative loadin
 
 While creating a custom loading experience it is also possible to use uEdit internal progress dialog. The following methods are available in uEdit:
 
-1. startProgressDialog(inTitle) - Shows progress dialog, with the title provided as input.
-2. updateProgress(inPercent) - Sets up the current progress value shown in the dialog. values are between 0 and 100.
-3. updateProgressTitle(inTitle) - Modify the progress dialog title.
-4. hideProgressDialog() - Hides the progress dialog.
+1. `startProgressDialog(inTitle)` - Shows progress dialog, with the title provided as input.
+2. `updateProgress(inPercent)` - Sets up the current progress value shown in the dialog. values are between 0 and 100.
+3. `updateProgressTitle(inTitle)` - Modify the progress dialog title.
+4. `hideProgressDialog()` - Hides the progress dialog.
 
 The following shows the above loading code modified to use a custom loading experience so that the progress dialog loads before the initial ajax command:
 
@@ -192,13 +192,14 @@ The parameter for the function determines whether writing is a synchronous actio
 If it is true, than the return value of the function is a XLIM string that you can use now with uProduce (or with later loading back into uEdit.   
 
 false should be passed if you want to provide a progress experience for the saving part. In that case use the following uEdit jQuery events as part of the code:
+
 1. `documentWriteProgress(event,inProgress,inTotal)` - like its `documentReadProgress` counterpart, provides progress indication on the saving process
 2. `documentWritten(event,inDocumentInXLIM)` - triggered when the xlim content is ready, inDocumentInXLIM will have the ready string.
 
 Note that most of the times saving a XLIM document is a very quick action. Hence, as oppose to loading a document, it makes sense to use the sync version, and there is no need for progress indication.
 
 # A ready example
-You can review a complete example for what was explained [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Setup/complete). It shows a page that creates a new document, loads a xlim file and dumps the saved content to the console. To operate it download the sample folder, and place the uEdit folder in it. Note that due to Cross Domain restrictions you cannot run this sample by just clicking index.html. You will have to set it up as a website. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
+[here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Setup/complete) you can find an example implementation for all that was discussed in this chapter. It shows a page that creates a new document, loads a xlim file and dumps the saved content to the console. To operate it download the sample folder, and place the uEdit folder in it. Note that due to Cross Domain restrictions you cannot run this sample by just clicking index.html. You will have to set it up as a website. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
 
 
 Next we will explain how to reference images and fonts that are to be used in the XLIM document. here - [[Referring to document Resources]].
