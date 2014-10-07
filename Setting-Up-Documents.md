@@ -1,9 +1,9 @@
-In the initial stage of uEdit there is no displayed document. To start editing a document you should associate uEdit with a document object.
+Initially uEdit does not display a document. To start editing a document you should associate uEdit with a document object.
 
-The document object is of the type of `UEditDocument`. You can provide one to uEdit by either one of the following methods:
+The document object is of the type of `UEditDocument`. You can provide such an object to uEdit by using either one of the following methods:
 
-1. Create a `UEditDocument` and its content by scripting. Then associate uEdit with this document.
-2. provide XLIM file content to uEdit. uEdit will then parse the XLIM file content to create a `UEditDocument` and set it up.
+1. Create a `UEditDocument` and its content programmatically. Then associate uEdit with this document.
+2. Provide XLIM file content to uEdit. uEdit will then parse the XLIM file content to create a `UEditDocument` and set it up.
 
 XLIM is XMPie file format that is used to describe a document. It is a subset of Adobe InDesign document described in an XML format. XMPie uProduce can be used to store such files, as well as use them to generate print output file (PS, PDF, etc.). XLIM file format fully describes `UEditDocument` object and vice versa.
 
