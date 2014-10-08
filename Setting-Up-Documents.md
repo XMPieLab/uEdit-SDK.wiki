@@ -1,11 +1,11 @@
-Initially uEdit does not display a document. To start editing a document you should associate uEdit with a document object.
+Initially, uEdit does not display a document. To start editing a document, you should associate uEdit with a document object.
 
-The document object is of the type of `UEditDocument`. You can provide such an object to uEdit by using either one of the following methods:
+The document object is of the type `UEditDocument`. You can provide such an object to uEdit by using either one of the following methods:
 
 1. Create a `UEditDocument` and its content programmatically. Then associate uEdit with this document.
 2. Provide XLIM file content to uEdit. uEdit will then parse the XLIM file content to create a `UEditDocument` and set it up.
 
-XLIM is XMPie file format that is used to describe a document. It derives its capabilities from Adobe InDesign document with the addition of XMPie variable data. It is described in an XML format. XMPie uProduce can be used to store such files, as well as use them to generate print output file (PS, PDF, etc.). XLIM file format fully describes `UEditDocument` object and vice versa.
+XLIM is an XMPie file format that is used to describe a document. It derives its capabilities from Adobe InDesign document with the addition of XMPie variable data. It is described in an XML format. XMPie uProduce can be used to store such files, as well as use them to generate print output file (PS, PDF, etc.). XLIM file format fully describes `UEditDocument` object and vice versa.
 
 Once loaded, the web site user can now edit the document. Any action performed on the uEdit canvas is translated to a manipulation of the associated `UEditDocument` object to reflect it. Any programmatic change to the document is reflected in the uEdit canvas. When done, you can save the document to a XLIM file, so that it may later be provided to XMPie uProduce for storing or print file production.
 
@@ -13,7 +13,7 @@ The following describes how to create, load and save documents with uEdit.
 
 # New document
 
-To create a new document setup a `UEditDocument` object, and then associate uEdit with it.
+To create a new document, set up a `UEditDocument` object, and then associate uEdit with it.
 
 ## Create UEditDocument object
 
@@ -50,17 +50,17 @@ function createEmptyDocument(inPageWidth,inPageHeight)
 The code does the following:
 
 1. Initialize a `UEditDocument` object by calling `new UEditDocument()`.
-2. Create a spread master object (`new UEditMaster()`). A master is associated to the document spreads (page containers) and determines their page width, height and margins. The example sets it up with the input page width and height and then adds it to the document using 'addMaster'. Since it is the first (and only) master, later spread additions will use it as a default master.
+2. Create a spread master object (`new UEditMaster()`). A master is associated with the document spreads (page containers) and determines their page width, height and margins. The example sets it up with the input page width and height and then adds it to the document using 'addMaster'. Since it is the first (and only) master, later spread additions will use it as a default master.
 3. Insert a new spread using `insertSpread(new UEditSpread(),0)`. The 2nd parameter implies the position to insert the spread to.
-4. To this spread insert a new page with `insertPage(new UEditPage(),0)`. Note that accessing a document spreads array is done using its `spreads` member. The page dimensions are setup by its inclusion in the spread, which by default is associated to the master object defined earlier in (2).
+4. Insert a new page with `insertPage(new UEditPage(),0)` to this spread . Note that accessing a document spreads array is done using its `spreads` member. The page dimensions are set up by its inclusion in the spread, which by default is associated to the master object defined earlier in (2).
 5. Create a single layer to the document. Layers are cross-page objects that define z-order hierarchy and may be turned on and off. Any content (box) in a page is associated with a layer in addition to being contained in a page. This means that when a layer is turned off, the content becomes hidden. The document runs a layer list accessible via its `layers` array. Adding a layer to the document is done with `insertLayer` which accepts a layer object and a position index.
 
-This creates an empty document that's ready for adding more pages and boxes and so on and so forth.
+This creates an empty document that is ready for adding more pages and boxes and so on and so forth.
 
 
-## Associate to uEdit
+## Associate with uEdit
 
-To setup such a document with uEdit simply use uEdit `setupDocument` method, as in this example:
+To set up such a document with uEdit simply use uEdit `setupDocument` method, as in the example below:
 
 ```javascript
 uEditObject().setupDocument(createEmptyDocument(595,842));
@@ -69,7 +69,7 @@ uEditObject().fitToPage();
 
 The above code sets up an A4 document in uEdit. The 2nd line makes sure that the first page appears in uEdit and that it is zoomed so that the page fits the uEdit canvas.
 
-`uEditObject` function is defined to fetch the UEdit data object from the html control on which was setup uEdit initially. like this:
+`uEditObject` function is defined to fetch the UEdit data object from the html control on which uEdit was initially set up:
 
 ```javascript
 function uEditObject()
@@ -109,12 +109,12 @@ $.ajax({
 });
 ```
 
-The code loads the file at `./document/basic.xlim` to uEdit, by using the ajax implementation in jQuery to get its content. `$.ajax` is used and not `$.get` to assert that the mime type of the document is XML, to overcome an issue in Firefox XML parser.
+The code loads the file at `./document/basic.xlim` to uEdit, by using the AJAX implementation in jQuery to get its content. `$.ajax` is used and not `$.get` to assert that the mime type of the document is XML, to overcome an issue in Firefox XML parser.
 
 the `$.ajax` success handler uses `setupFromXLIM` with the response text. Prior to that it does two other things:
 
-1. `setupContentReferences` is called. This method should setup any references to external files that the document uses. This will include fonts and images. The UEditDocument uses the XLIM names to name documents and fonts, however they must be mapped to actual files in order to be used. In this method (in the example), the relevant associations for the loaded XLIM file are defined. Setting up references will be discussed  later in [[Referring to document Resources]].
-2. `documentReady` event handler is setup to fit the document using `fitToPage`, as it was with the case of document creation. The event handler is setup using the jQuery representation of the uEdit object and the standard `.one` jQuery function, to setup a one-time handler.
+1. `setupContentReferences` is called. This method should set up any references to external files that the document uses. This will include fonts and images. The UEditDocument uses the XLIM names to name documents and fonts, however, they must be mapped to actual files in order to be used. In this method (in the example), the relevant associations for the loaded XLIM file are defined. Setting up references will be discussed  later in [[Referring to document Resources]].
+2. `documentReady` event handler is set up to fit the document using `fitToPage`, as it was with the case of document creation. The event handler is set up using the jQuery representation of the uEdit object and the standard `.one` jQuery function, to set up a one-time handler.
 
 As with the case of a setting up the document directly, then once a document is associated it is possible to access it via uEdit `getDocument` method.
 
@@ -132,7 +132,7 @@ $('#uedit-control').UEdit({
                             });
 ```
 
-To implement your custom behavior you can use the `documentReady` and `documentReadProgress` events, the former is triggered when the document is ready in the view, and the latter is triggered while in the loading process. `documentReadProgress` event handler provides a simple current-to-total indication through its handler which looks like this:
+To implement your custom behavior you can use the `documentReady` and `documentReadProgress` events, the former is triggered when the document is ready in the view, and the latter is triggered during the loading process. `documentReadProgress` event handler provides a simple current-to-total indication through its handler which looks like this:
 
 ```javascript
 function(inEvent,inProgress,inTotal) {}
@@ -140,14 +140,14 @@ function(inEvent,inProgress,inTotal) {}
 
 inProgress/inTotal should provide a fraction that determines the relative loading process.
 
-While creating a custom loading experience it is also possible to use uEdit internal progress dialog. The following methods are available in uEdit:
+While creating a custom loading experience, it is also possible to use uEdit internal progress dialog. The following methods are available in uEdit:
 
 1. `startProgressDialog(inTitle)` - Shows progress dialog, with the title provided as input.
-2. `updateProgress(inPercent)` - Sets up the current progress value shown in the dialog. values are between 0 and 100.
-3. `updateProgressTitle(inTitle)` - Modify the progress dialog title.
+2. `updateProgress(inPercent)` - Sets up the current progress value shown in the dialog. Values are between 0 and 100.
+3. `updateProgressTitle(inTitle)` - Modifies the progress dialog title.
 4. `hideProgressDialog()` - Hides the progress dialog.
 
-The following shows the above loading code modified to use a custom loading experience so that the progress dialog loads before the initial ajax command:
+The following shows the above loading code modified to use a custom loading experience, so that the progress dialog loads before the initial AJAX command:
 
 ```javascript
 // show progress
@@ -189,17 +189,17 @@ $.ajax({
 
 At any given point in time, you can save the document to a XLIM file using uEdit `writeToXLIM(inSyncWrite)` method.   
 The parameter for the function determines whether writing is a synchronous action or not.
-If it is true, than the return value of the function is a XLIM string that you can use now with uProduce (or with later loading back into uEdit.   
+If it is 'true', than the return value of the function is a XLIM string that you can use now with uProduce (or with later loading back into uEdit.   
 
-false should be passed if you want to provide a progress experience for the saving part. In that case use the following uEdit jQuery events as part of the code:
+The 'false' value should be passed if you want to provide a progress experience for the saving part. In that case use the following uEdit jQuery events as part of the code:
 
 1. `documentWriteProgress(event,inProgress,inTotal)` - like its `documentReadProgress` counterpart, provides progress indication on the saving process
-2. `documentWritten(event,inDocumentInXLIM)` - triggered when the xlim content is ready, inDocumentInXLIM will have the ready string.
+2. `documentWritten(event,inDocumentInXLIM)` - triggered when the XLIM content is ready, inDocumentInXLIM will have the ready string.
 
-Note that most of the times saving a XLIM document is a very quick action. Hence, as oppose to loading a document, it makes sense to use the sync version, and there is no need for progress indication.
+Note that most of the times saving a XLIM document is a very quick action. Hence, as opposed to loading a document, it makes sense to use the sync version, and there is no need for progress indication.
 
 # A ready example
-[here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Setup/complete) you can find an example implementation for all that was discussed in this chapter. It shows a page that creates a new document, loads a xlim file and dumps the saved content to the console. To operate it download the sample folder, and place the uEdit folder in it. Note that due to Cross Domain restrictions you cannot run this sample by just clicking index.html. You will have to set it up as a website. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
+[here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Setup/complete) you can find an example implementation for all that was discussed in this chapter. It shows a page that creates a new document, loads a XLIM file and dumps the saved content to the console. To operate it, download the sample folder, and place the uEdit folder in it. Note that due to Cross Domain restrictions, you cannot run this sample by just clicking index.html. You will have to set it up as a website. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
 
 
-Next we will explain how to reference images and fonts that are to be used in the XLIM document. here - [[Referring to document Resources]].
+Next we will explain how to reference images and fonts to be used in the XLIM document. here - [[Referring to document Resources]].
