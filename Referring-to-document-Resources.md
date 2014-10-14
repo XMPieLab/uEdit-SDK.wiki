@@ -20,7 +20,7 @@ Adding a new image mapping is done with the `addImageMapping` method. For exampl
 uEditObject().addImageMapping('logo','./document/otherImages/xmpieLogo.jpg');
 ````
 
-In this example the image label `logo` is associated with the image in the URL `./document/otherImages/xmpieLogo.jpg`. This means that any time that UEdit has to show an image which `imageURLSource` is `logo` it will use the URL mapped to it.
+In this example the image label `logo` is associated with the image in the URL `./document/otherImages/xmpieLogo.jpg`. This means that any time that UEdit has to show an image which `imageURLSource` is `logo` it will actually show the image `./document/otherImages/xmpieLogo.jpg`.
 
 ## `setImageMappingMethod`
 
