@@ -1,7 +1,8 @@
 It is quite common that Documents has images and text.   
 Images are normally not contained in the document, but rather are referenced by name. The same goes for fonts that are used in text - they are referred to by family name and face (style) name but the font itself is not contained in the document. In order to display both properly, uEdit needs to have the knowledge of how to map a reference to an actual image or font. 
 
-The following explains how to setup images and fonts with the required mapping.
+The following chapter explains how to setup images and fonts with the required mapping.
+An example for a ready site that show image and font mapping is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference)
 
 # Mapping images
 
@@ -46,6 +47,8 @@ uEditObject().setImageMappingMethod(
 The code defines a function that receives an image name in the form of `Resources/XXXX` and returns a URL for an image which is `/document/resources/XXXX`. This example is good for cases when XLIM documents are used, in which case the *static* images appear in that form, and they are know in advance so they can be placed in a particular location, like in this case under document/resources/ site folder.    
 Note that null is returned in case the mapping fails.  
 
+Note - it is OK to use both methods of mapping together. If this is the case than first the function is called. If it returns a non-null then this is used as the image URL, otherwise the singular mappings are consulted.
+
 ## Image usage guidelines
 
 UEdit relies on browser support for images. However it is supposed to represent images that are used in print. to avoid possible issues with this gap of capability, use the following guidelines for images:
@@ -55,3 +58,51 @@ UEdit relies on browser support for images. However it is supposed to represent 
 3. Some image formats that are supported on print with XLIM are not supported on the browser and vice versa. Make sure to provide correct type of representative for uEdit.
 
 If you are using XMPie uProduce server as a backend for the site hosting UEdit, then uProduce may provide a good image representative for images that are hosted on it through the `getFlashCompatibleVersion` service.
+
+# Mapping fonts
+
+Fonts are represented in UEdit and XLIM by family name and face name. For example, Times New Roman in italics, will be referred to by having a family name of Times New Roman, and face name of Italic.
+
+UEdit needs to know how to map the fonts defined this way to HTML CSS definitions so that they can be displayed. To allow this the user should define font mapping. Similarly to images There are two methods. One adds a single font mapping entry at a time, and the other provides a general purpose method for mapping the fonts.
+
+
+## `addFontMapping`
+
+To add a new font mapping, use the `addFontMapping` method. For example:
+
+````javascript
+uEditObject.addFontMapping(
+    {
+        fontFamily: 'Arial', 
+        fontFace: 'Regular'
+    },
+    {
+        css:
+        {
+            fontFamily:'Arial'
+        }
+    });
+````
+
+The code defines that any instance of Arial Regular is to be represented by a CSS definition that sets fontFamily to `Arial`.    
+The first parameter is an object providing `fontFamily` and `fontFace`, as they may appear in the UEdit document. Note that for `Normal` or `Regular` faces you can drop them. The second parameter defines the representative in HTML. It is an object with a single entry `css` that has `fontFamily` to define the CSS font family of the desired font. Optionally you can provide 2 other parameters:
+
+1. `fontStyle` - a CSS font style definition. For browser system fonts use it to denote the specific style/face you are looking for.
+2. `fontFace` - Used for fonts that are not provided by the browser. fontFace will define a CSS FontFace rule that refers to an actual font file.
+
+Most of the times you will use `fontFamily` in combination with `fontFace` to guarantee that the font is available with the browser, and not rely on system fonts. The following shows an example to such a definition:
+
+````javascript
+uEditObject().addFontMapping(
+{
+    fontFamily: 'Times New Roman', 
+    fontFace: 'Regular'
+},
+{
+    css:
+    {
+        fontFace: {fontFamily: "Times New Roman Regular", src: './document/fonts/times.ttf'},
+        fontFamily: 'Times New Roman Regular'
+    }
+});
+````
