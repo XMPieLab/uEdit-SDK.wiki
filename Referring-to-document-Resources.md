@@ -45,3 +45,13 @@ uEditObject().setImageMappingMethod(
 
 The code defines a function that receives an image name in the form of `Resources/XXXX` and returns a URL for an image which is `/document/resources/XXXX`. This example is good for cases when XLIM documents are used, in which case the *static* images appear in that form, and they are know in advance so they can be placed in a particular location, like in this case under document/resources/ site folder.    
 Note that null is returned in case the mapping fails.  
+
+## Image usage guidelines
+
+UEdit relies on browser support for images. However it is supposed to represent images that are used in print. to avoid possible issues with this gap of capability, use the following guidelines for images:
+
+1. For print a normal case is for an image to be 600 DPI. For a web site this would be too much and a 72 DPI resolution is sufficient, for the same given physical size. As such, it is a good practice NOT to use the exact same image that goes for print in uEdit, but rather a reduced version.
+2. Some JPG and TIFF images do not define a physical size. InDesign, in those cases has some choice of how to define a physical size to the image. UEdit needs to receive an image representative that has the same physical size, so that rotating, scaling and other transformation are represented correctly.
+3. Some image formats that are supported on print with XLIM are not supported on the browser and vice versa. Make sure to provide correct type of representative for uEdit.
+
+If you are using XMPie uProduce server as a backend for the site hosting UEdit, then uProduce may provide a good image representative for images that are hosted on it through the `getFlashCompatibleVersion` service.
