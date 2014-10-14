@@ -8,9 +8,9 @@ An example for a ready site that show image and font mapping is available [here]
 
 Image content is represented in `UEditDocument` document objects by an object of type `UEditImage`. `UEditImage` objects have a property named `imageURLSource` which (unlike what its name may suggest) is the reference to an image. It can be any string that represents an image name.
 
-When UEdit shows a `UEditImage` object it consults this property and maps it to a URL using the mapping defined by the user.
+When uEdit shows a `UEditImage` object it consults this property and maps it to a URL using the mapping defined by the user.
 
-The mapping should be defined before UEdit needs to show the image. Normally this is done prior to document loading, for images that are referenced in the document. A web site may require adding image mappings to UEdit after the document is loaded, such as in the case of allowing the user to upload images from the disk or mobile device to place in the document. In those cases it is OK to add mapping for images later, once the image is loaded, as long as it is done prior to when the image is actually placed.
+The mapping should be defined before uEdit needs to show the image. Normally this is done prior to document loading, for images that are referenced in the document. A web site may require adding image mappings to UEdit after the document is loaded, such as in the case of allowing the user to upload images from the disk or mobile device to place in the document. In those cases it is OK to add mapping for images later, once the image is loaded, as long as it is done prior to when the image is actually placed.
 
 ## `addImageMapping`
 
@@ -61,9 +61,9 @@ If you are using XMPie uProduce server as a backend for the site hosting UEdit, 
 
 # Mapping fonts
 
-Fonts are represented in UEdit and XLIM by family name and face name. For example, Times New Roman in italics, will be referred to by having a family name of Times New Roman, and face name of Italic.
+Fonts are represented in uEdit and XLIM by family name and face name. For example, Times New Roman in italics, will be referred to by having a family name of Times New Roman, and face name of Italic.
 
-UEdit needs to know how to map the fonts defined this way to HTML CSS definitions so that they can be displayed. To allow this the user should define font mapping. Similarly to images There are two methods. One adds a single font mapping entry at a time, and the other provides a general purpose method for mapping the fonts.
+uEdit needs to know how to map the fonts defined this way to HTML CSS definitions so that they can be displayed. To allow this the user should define font mapping. Similarly to images There are two methods. One adds a single font mapping entry at a time, and the other provides a general purpose method for mapping the fonts.
 
 
 ## `addFontMapping`
@@ -122,4 +122,41 @@ As in the case of images you may prefer to work with a general function to provi
 
 If both methods are used - single mapping and a function, then the function is consulted first. If it returns a non-null its value is used as the HTML description. If it returns null, the singular mappings are consulted.
 
+## Fonts usage guidelines
 
+When using uEdit to display XLIM documents, there are some guidelines to take note of:
+
+1. uEdit relies on browser support for fonts. XLIM engine supports True Type, Open Type and Type 1. Out of those only the first 2 may be used in uEdit. To use type 1 fonts you will have to convert it to a compatible type (Open type would be a good choice).
+2. At this point in time there are still issues with fonts support in browsers. For example, IE is over restrictive on font permissions, not allowing most of the fonts to work. Firefox fails on some minor issues with true type tables, and Chrome ignores most types of kerning definitions. Before using a certain font with uEdit - make sure that it works well in all the environments that you want to use it in using a simple HTML and a CSS rule definition.
+
+We at XMPie already have some experience with those issues, and are providing a service on uProduce to make sure that a XLIM supported font is converted to a version that will work well on all supported environments. for example, it will convert a type 1 font to an open type fonts, and will correct the permissions so that IE can read the font. This will be available to any font that is hosted on the uProduce server, and is very good for scenarios where XLIM documents hosted on uProduce are to be shown in uEdit.
+
+If you see a font that doesn't work after the conversion - please let us know. Information about what does not work on various browsers is rather scarce and we are collecting it one by one.
+
+## Font loading timeout
+
+uEdit will wait with declaring a document as ready until all fonts are loaded and ready. It has to do so in order that the text is displayed correctly, with lines broken in the same way as XLIM engine would.
+
+When a font is not supported by a browser it will be detected as if it is not yet loaded, and uEdit may wait forever. This is why when developing a site it is good to setup a timeout for uEdit, so that after some time it will consider the font as missing. In this case any text using this font will have a pink background. If you don't think that the font is missing, then this means that there is probably some issue with the browser support for this font.
+
+To define such a timeout add a parameter named `readyFontTimeout` to the uEdit object initialization:
+
+````javascript
+$('#uedit-control').UEdit({
+                                width:700, 
+                                height:500,
+                                showProgressOnRead:false,
+                                readyFontTimeout:5000                               
+                            });
+
+````
+
+`readyFontTimeout` is defined here to wait for 5 seconds when waiting for a font to be ready before proclaiming it as unavailable.
+
+# A ready example
+
+You can review a ready example using the referencing options discussed here in [Resource Reference Example](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference).It shows the previous steps of setting up uEdit and loading a document. The `setupContentReferences` function is where all the resources references are defined. To operate it, download the sample folder, and place the uEdit folder in it. You will have to run this example in a server context to avoid CORS issues. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
+
+When in the web page, press the **Load XLIM** button. The result should look like this:
+
+![sample screen](https://raw.githubusercontent.com/XMPieLab/uEdit-SDK/master/Resources%20Reference/ScreenSample.png)
