@@ -44,26 +44,26 @@ uEditObject().setImageMappingMethod(
 
 ````
 
-The code defines a function that receives an image name in the form of `Resources/XXXX` and returns a URL for an image which is `/document/resources/XXXX`. This example is good for cases when XLIM documents are used, in which case the *static* images appear in that form, and they are know in advance so they can be placed in a particular location, like in this case under document/resources/ site folder.    
-Note that null is returned in case the mapping fails.  
+The code defines a function that receives an image name in the form of `Resources/XXXX` and returns a URL for an image which is `/document/resources/XXXX`. This example is good for cases when XLIM documents are used, in which case the *static* images appear in that form, and they are known in advance so they can be placed in a particular location, like in this case under document/resources/ site folder.    
+Null is returned in case the mapping fails.  
 
-Note - it is OK to use both methods of mapping together. If this is the case than first the function is called. If it returns a non-null then this is used as the image URL, otherwise the singular mappings are consulted.
+It is OK to use both methods of mapping together. In those cases, first the function is called. If it returns a non-null then this is used as the image URL, otherwise the singular mappings are consulted.
 
 ## Image usage guidelines
 
-UEdit relies on browser support for images. However it is supposed to represent images that are used in print. to avoid possible issues with this gap of capability, use the following guidelines for images:
+UEdit relies on browser support for images. However it is supposed to represent images that are used in print. To avoid possible issues with this gap of capability, use the following guidelines for images:
 
 1. For print a normal case is for an image to be 600 DPI. For a web site this would be too much and a 72 DPI resolution is sufficient, for the same given physical size. As such, it is a good practice NOT to use the exact same image that goes for print in uEdit, but rather a reduced version.
-2. Some JPG and TIFF images do not define a physical size. InDesign, in those cases has some choice of how to define a physical size to the image. UEdit needs to receive an image representative that has the same physical size, so that rotating, scaling and other transformation are represented correctly.
+2. Some JPG and TIFF images do not define a physical size. InDesign, in those cases has some choice of how to define a physical size to the image. uEdit needs to receive an image representative that has the same physical size, so that rotating, scaling and other transformation are represented correctly.
 3. Some image formats that are supported on print with XLIM are not supported on the browser and vice versa. Make sure to provide correct type of representative for uEdit.
 
-If you are using XMPie uProduce server as a backend for the site hosting UEdit, then uProduce may provide a good image representative for images that are hosted on it through the `getFlashCompatibleVersion` service.
+If you are using XMPie uProduce server as a backend for the site hosting uEdit, then uProduce may provide a good image representative for images that are hosted on it through the `isFlashCompatibleVersion` service.
 
 # Mapping fonts
 
-Fonts are represented in uEdit and XLIM by family name and face name. For example, Times New Roman in italics, will be referred to by having a family name of Times New Roman, and face name of Italic.
+Fonts are represented in uEdit and XLIM by family name and face name. For example, Times New Roman in italics will be referred to by having a family name of Times New Roman, and face name of Italic.
 
-uEdit needs to know how to map the fonts defined this way to HTML CSS definitions so that they can be displayed. To allow this the user should define font mapping. Similarly to images There are two methods. One adds a single font mapping entry at a time, and the other provides a general purpose method for mapping the fonts.
+uEdit needs to know how to map the fonts defined this way to HTML CSS so that they can be displayed. To allow this the user should define font mapping. Similarly to image mapping There are two methods. One adds a single font mapping entry at a time, and the other provides a general purpose method for mapping the fonts.
 
 
 ## `addFontMapping`
@@ -155,7 +155,7 @@ $('#uedit-control').UEdit({
 
 # A ready example
 
-You can review a ready example using the referencing options discussed here in [Resource Reference Example](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference).It shows the previous steps of setting up uEdit and loading a document. The `setupContentReferences` function is where all the resources references are defined. To operate it, download the sample folder, and place the uEdit folder in it. You will have to run this example in a server context to avoid CORS issues. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
+You can review a ready example using the referencing options discussed here in [Resource Reference Example](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference).It shows the previous steps of setting up uEdit and loading a document. The [`setupContentReferences`](https://github.com/XMPieLab/uEdit-SDK/blob/master/Resources%20Reference/main.js#L84) function is where all the resources references are defined. To operate it, download the sample folder, and place the uEdit folder in it. You will have to run this example in a server context to avoid CORS issues. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
 
 When in the web page, press the **Load XLIM** button. The result should look like this:
 
