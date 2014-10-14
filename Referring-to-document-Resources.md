@@ -2,7 +2,7 @@ It is quite common that Documents has images and text.
 Images are normally not contained in the document, but rather are referenced by name. The same goes for fonts that are used in text - they are referred to by family name and face (style) name but the font itself is not contained in the document. In order to display both properly, uEdit needs to have the knowledge of how to map a reference to an actual image or font. 
 
 The following chapter explains how to setup images and fonts with the required mapping.
-An example for a ready site that show image and font mapping is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference)
+An example for a ready site that show image and font mapping is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference).
 
 # Mapping images
 
@@ -85,9 +85,9 @@ uEditObject.addFontMapping(
 ````
 
 The code defines that any instance of Arial Regular is to be represented by a CSS definition that sets fontFamily to `Arial`.    
-The first parameter is an object providing `fontFamily` and `fontFace`, as they may appear in the UEdit document. Note that for `Normal` or `Regular` faces you can drop them. The second parameter defines the representative in HTML. It is an object with a single entry `css` that has `fontFamily` to define the CSS font family of the desired font. Optionally you can provide 2 other parameters:
+The first parameter is a font descriptor object providing `fontFamily` and `fontFace` to describe a single font. The second parameter defines the representative in HTML. It is an object with a single entry `css` that has `fontFamily` to define the CSS font family of the desired font. Optionally you can provide 2 other parameters:
 
-1. `fontStyle` - a CSS font style definition. For browser system fonts use it to denote the specific style/face you are looking for.
+1. `fontStyle` - a CSS font style definition. For browser system fonts use it to denote the specific style/face you are looking for. if dropped, the style is "normal".
 2. `fontFace` - Used for fonts that are not provided by the browser. fontFace will define a CSS FontFace rule that refers to an actual font file.
 
 Most of the times you will use `fontFamily` in combination with `fontFace` to guarantee that the font is available with the browser, and not rely on system fonts. The following shows an example to such a definition:
@@ -106,3 +106,20 @@ uEditObject().addFontMapping(
     }
 });
 ````
+
+Note the `fontFace` part in the 2nd parameter. It is an object with two properties following how CSS FontFace rules are defined:
+
+1. `fontFamily` - the font family to use when referring to this font in the HTML.
+2. `src` - a URL for the font file. This, of course, entails that the font should be available in the site.
+
+The `fontFamily` property in the `css` object this time should match exactly the `fontFamily` property in the `fontFace` object. You can choose pretty much whatever font family that you want in this case. A good choice would be to combine the family and face names for this font.
+
+Note that it is OK to create the CSS FontFace rule yourself, in which case only the required `fontFamily` property should be provided.
+
+## `setFontMappingMethod`
+
+As in the case of images you may prefer to work with a general function to provide font mapping. To define such a function call `setFontMappingMethod` with this function. The function should receive a font descriptor object, like the first parameter for `addFontMapping`, and return an HTML description object, like the 2nd parameter of `addFontMapping`.
+
+If both methods are used - single mapping and a function, then the function is consulted first. If it returns a non-null its value is used as the HTML description. If it returns null, the singular mappings are consulted.
+
+
