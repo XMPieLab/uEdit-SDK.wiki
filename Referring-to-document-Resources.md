@@ -160,3 +160,6 @@ You can review a ready example using the referencing options discussed here in [
 When in the web page, press the **Load XLIM** button. The result should look like this:
 
 ![sample screen](https://raw.githubusercontent.com/XMPieLab/uEdit-SDK/master/Resources%20Reference/ScreenSample.png)
+
+
+Next we will look into commands that manipulate the view of the screen, like zooming, and focusing on particular pages, as well as discuss the undo functionality. This in [[UEdit main application methods]].
