@@ -1,4 +1,4 @@
-It is quite common that Documents has images and text.   
+It is quite common that a uEdit  document will display images and text.   
 Images are normally not contained in the document, but rather are referenced by name. The same goes for fonts that are used in text - they are referred to by family name and face (style) name but the font itself is not contained in the document. In order to display both properly, uEdit needs to have the knowledge of how to map a reference to an actual image or font. 
 
 The following chapter explains how to setup images and fonts with the required mapping.
