@@ -35,5 +35,5 @@ uEdit supports the following features:
 Use these links to get information about uEdit:
 - Getting started with uEdit
     - [[uEdit Setup]] - How to setup a web page with uEdit
-    - [[Setting up Documents]] - Creating, Loading, Saving and documents in uEdit
+    - [[Setting Up Documents]] - Creating, Loading, Saving and documents in uEdit
     - [[Referring to Document Resources]] - Letting uEdit know about images and fonts
