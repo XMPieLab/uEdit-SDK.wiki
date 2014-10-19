@@ -1,5 +1,5 @@
 It is quite common for a uEdit  document to display images and text.   
-Normally, images are not contained in the document, but rather referenced by name. The same goes for fonts that are used in text: they are referred to by a family name and a face (style) name but the font itself is not contained in the document. In order to display both images and fonts properly, uEdit needs to know how to map a reference to an actual image or font. 
+Normally, images are not contained in the document, but are rather referenced by name. The same goes for fonts that are used in text: they are referred to by a family name and a face (style) name but the font itself is not contained in the document. In order to display both images and fonts properly, uEdit needs to know how to map a reference to an actual image or font. 
 
 The following chapter explains how to set up images and fonts with the required mapping.
 An example for a ready site that shows image and font mapping is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Resources%20Reference).
