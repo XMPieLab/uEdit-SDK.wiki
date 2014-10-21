@@ -85,7 +85,7 @@ note the usage of `canUndo()` and `canRedo()` to determine whether to disable or
 
 # Page movements
 
-Implementations may want to scroll to a specific page, based on some user interactivity. For example, you may want to display thumbnails of the pages at some side panel, and when pressing on them the scrolls in uEdit are expected to move to the right page. uEdit has methods for this kind of activity, as well as an event to determine when a certain page is scrolled into.  In the next example we will use `goToPage` method and the `enterPage` event to implement a text input and a button that allow the user to jump to a page.
+Implementations may want to scroll to a specific page based on some user interactivity. For example, you may want to display thumbnails of the pages at some side panel, and when pressing on them the scrolls in uEdit are expected to move to the right page. uEdit has methods for this kind of activity, as well as an event to determine when a certain page is scrolled into.  In the next example we will use `goToPage` method and the `enterPage` event to implement a text input and a button that allow the user to jump to a page.
 
 This is the relevant HTML segment:
 
@@ -109,7 +109,7 @@ take note of this part of the code in the condition:
 pageIndex<uEditObject().getDocument().getVisiblePagesCount()+1
 ```
 
-The document is retrieved via `uEditDocument().getDocument()`, and then number of page is retrieved via `getVisiblePagesCount()` which is a `UEditDocument` method. The reason we are looking for the "visible" number of pages is because some may be hidden through the spread visibility feature of UEdit documents which may render some pages as invisible.
+The document is retrieved via `uEditDocument().getDocument()`, and then number of page is retrieved via `getVisiblePagesCount()` which is a `UEditDocument` method. The reason we are looking for the "visible" number of pages is because some may be hidden through the spread visibility feature of uEdit documents which may render some pages as invisible.
 
 
 The user may be scrolling the pages. We want the value in `txt-gotopage` to reflect that. To do this use the `enterPage` event:
@@ -152,6 +152,6 @@ The document view is an object in the uEdit application which holds the represen
 
 # Example and next
 
-A ready example implementing the activities discussed in this entry is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application). Instructions for activating it are the same are previous entries. The XLIM document loaded has now 2 pages, so that you can see how movement between pages works. Also you can select boxes and move them around, resize and rotate them, or type text in the text boxes to check out the undo/redo functionality.
+A ready example implementing the activities discussed in this entry is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application). Instructions for activating it are the same as in previous entries. The XLIM document loaded has 2 pages, so that you can see how movement between pages works. Also, you can select boxes and move them around, resize and rotate them, or type text in the text boxes to check out the undo/redo functionality.
 
 Next we will look into implementing GUI for making actual document changes in [[Implementing underline button]].
