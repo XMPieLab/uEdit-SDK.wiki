@@ -21,7 +21,7 @@ To zoom to 100% go:
 uEditObject().zoom(1);
 ```
 
-When zooming, note that unless you do something the scrolls, if exist, will remain at the same measure. This will probably move the view outside of a page boundaries. As such it is a good practice to combine zooming with centering on the page. Like this implementation of zooming to a certain level:
+When zooming, note that unless you do something the scrolls, if exist, will remain at the same measure. This will probably move the view outside of a page boundaries. As such it is a good practice to combine zooming with centering on the page. Like this implementation:
 
 ```javascript
 function zoomAndCenter(inZoomLevel)
