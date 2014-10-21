@@ -2,7 +2,7 @@ This entry will go through an example of implementing a button that affects a do
 
 1. Track the user box selection
 2. Change the text that is currently selected
-3. Track text selection and responding to it in the GUI
+3. Track text selection and respond to it in the GUI
 
 The ready example is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Manipulation).
 
