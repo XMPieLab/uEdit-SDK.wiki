@@ -80,3 +80,46 @@ $(uEditObject()).on('redoStackChanged',function(){
 ````
 
 note the usage of `canUndo()` and `canRedo()` to determine whether to disable or enable the respective buttons.
+
+# Page movements
+
+Implementations may want to scroll to a specific page, based on some user interactivity. For example, you may want to display thumbnails of the pages at some side panel, and when pressing on them the scrolls in uEdit are expected to move to the right page. uEdit has methods for this kind of activity, as well as an event to determine when a certain page is scrolled into.  In the next example we will use `goToPage` method and the `enterPage` event to implement a text input and a button that allow the user to jump to a page.
+
+This is the relevant HTML segment:
+
+```html
+<input type="text" id="txt-gotopage">
+<button type="button" id="btn-gotopage">go to page</button>
+```
+
+Now let's use the `goToPage` so that the page which number that the user type in the text input `txt-gotopage` will come into view:
+
+```javascript
+var pageIndex =  parseInt($('#txt-gotopage').val(),10);
+if(pageIndex>=1 && pageIndex<uEditObject().getDocument().getVisiblePagesCount()+1)
+    uEditObject().goToPage(pageIndex-1);
+```
+
+first, the page index is parsed from the text input. Then if the number is valid (between 1 and total number of pages), the page comes into view. `goToPage` is 0 based, and the user will input 1 based numbers, so make sure to subtract 1 from the user input to get the right number.
+
+take note of this part of the code in the condition:
+```javascript
+pageIndex<uEditObject().getDocument().getVisiblePagesCount()+1
+```
+
+The document is retrieved via `uEditDocument().getDocument()`, and then number of page is retrieved via `getVisiblePagesCount()` which is a `UEditDocument` method. The reason we are looking for the "visible" number of pages is because some may be hidden through the spread visibility feature of UEdit documents which may render some pages as invisible.
+
+
+The user may be scrolling the pages. We want the value in `txt-gotopage` to reflect that. To do this use the `enterPage` event:
+
+```javascript
+$(uEditObject()).on('enterPage',function(event,inPageVisibleIndex,inTotalVisiblePages){
+    $('#txt-gotopage').val(inPageVisibleIndex+1);
+});
+```
+
+The `enterPage` event is fired when the page in view is changed, and provides the page number of the page which now appears in the view through `inPageVisibleIndex`.
+
+# Viewing modes
+
+uEdit provides two viewing modes. The normal view mode shows the page
