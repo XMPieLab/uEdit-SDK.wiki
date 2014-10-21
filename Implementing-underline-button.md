@@ -13,7 +13,7 @@ For this we would like the following:
 
 1. The button should be enabled only when a text box is selected. Meaning - if no boxes are selected, or the selected box is not text, disable the button, otherwise enable it.
 2. Clicking the button should be underlining the text that is currently selected if it is not underlined, or remove the underline if it is already underlined.
-3. When the text selection changed, the button active/inactive state should change so that when the text is underlined it should be active. Otherwise it should be passive.
+3. When the text selection changed, the button active/inactive state should change to indicate the underline state of the selection.
 
 In the example the bootstrap method of implementing active/inactive buttons is used. The button will appear pushed if active, and released if not active.
 
