@@ -5,12 +5,12 @@ The uEdit object provides several methods that implement general application act
 3. **Page movement** - moving between pages (go to page), and telling which page is in focus now
 4. **Viewing modes** - controlling view modes. print preview vs. regular editing view.
 
-This entry will show how to create GUI that can control uEdit to implement these functionalists.
-A complete example is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application)
+This entry will show how to create GUI that can control uEdit to implement these functionalities.
+A complete example is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application).
 
 # Zooming
 
-You can zoom the uEdit view in and out. This is carried out by using the `zoom` method. The `zoom` method if accepts a parameter, uses it as the new zoom level. If it accepts nothing it returns the current zoom level. As such, the following code increase the zoom by 40%:
+You can zoom the uEdit view in and out. This is carried out by using the `zoom` method. If the `zoom` method is called with a parameter, uses it as the new zoom level (where 1 is 100%, larger numbers are zoom in, and smaller numbers are zoom out). If it is called with no parameter it returns the current zoom level. As such, the following code increase the zoom level by 40%:
 
 ```javascript
 uEditObject().zoom(uEditObject().zoom()+0.4);
