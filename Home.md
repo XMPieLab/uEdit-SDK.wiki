@@ -38,3 +38,4 @@ Use these links to get information about uEdit:
     - [[Setting Up Documents]] - Creating, Loading, Saving and documents in uEdit
     - [[Referring to Document Resources]] - Letting uEdit know about images and fonts
     - [[uEdit main application methods]] - Zooming, Undo/Redo, go to page and other general application activities
+    - [[Implementing underline button]] - Implementing a control that edits the document
