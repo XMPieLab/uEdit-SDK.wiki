@@ -46,7 +46,7 @@ $(uEditObject()).on('zoom',function(){
 
 uEdit has a mechanism to undo and redo any document changes. You can access it via the `getUndoService()` member of the uEdit object. You can also track the current undo/redo stack states in order to enable/disable potential undo/redo buttons.
 
-Implementing undo and redo buttons is quite simple. For example assume we have `btn-undo` to implement undo, and `btn-redo` for redo. the following shows which methods to call:
+Implementing undo and redo buttons is quite simple. For example, assume we have `btn-undo` to implement undo, and `btn-redo` for redo. the following shows which methods to call:
 
 ```javascript
 $('#btn-undo').click(function(inEvent)
@@ -80,6 +80,8 @@ $(uEditObject()).on('redoStackChanged',function(){
 ````
 
 note the usage of `canUndo()` and `canRedo()` to determine whether to disable or enable the respective buttons.
+
+Important! uEdit will respond to ctrl-z and ctrl-y to undo and redo respectively if uEdit is in focus. You can redirect the page undo/redo to do the same, if makes sense.
 
 # Page movements
 
