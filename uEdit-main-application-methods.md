@@ -81,7 +81,7 @@ $(uEditObject()).on('redoStackChanged',function(){
 
 note the usage of `canUndo()` and `canRedo()` to determine whether to disable or enable the respective buttons.
 
-Important! uEdit will respond to ctrl-z and ctrl-y to undo and redo respectively if uEdit is in focus. You can redirect the page undo/redo to do the same, if makes sense.
+**Important!** uEdit will respond to ctrl-z and ctrl-y to undo and redo respectively if uEdit is in focus. You can redirect the page undo/redo to do the same, if makes sense.
 
 # Page movements
 
