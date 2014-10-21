@@ -131,7 +131,7 @@ When using uEdit to display XLIM documents, there are some guidelines to take no
 
 We at XMPie already have some experience with those issues, and are providing a service on uProduce to make sure that a XLIM-supported font is converted to a version that will work well on all supported environments. For example, it will convert a Type 1 font to an Open Type fonts, and will correct the permissions so that IE can read the font. This will be available to any font that is hosted on the uProduce server, and is very good for scenarios where XLIM documents hosted on uProduce are to be shown in uEdit.
 
-If you see a font that does not work after the conversion, please let us know. Information about what does not work on various browsers is rather scarce and we are collecting it one by one.
+If you see a font that does not work after the conversion, please let us know. Information about what does not work on various browsers is rather scarce and we are collecting it one by one. You can find a list of the issues that we know about [here](https://docs.google.com/spreadsheets/d/1Gp3FdVuo9amckVOYvCMB400ZLxn6V_RZKX79nVjOX2o/edit?usp=sharing).
 
 ## Font Loading Timeout
 
