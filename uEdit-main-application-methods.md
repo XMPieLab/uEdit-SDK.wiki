@@ -1,4 +1,4 @@
-The uEdit object provides several methods that implement general application activities. These are not necessarily related to document manipulation. Rather, they are about how the document is viewed in the uEdit application window. Examples to such activities are:
+The uEdit object provides several methods that implement general application activities. These are not necessarily related to document manipulation. Rather, they are about how the document behaves in the uEdit application window. Examples to such activities are:
 
 1. **Zooming** - being able to zoom in and out the current view
 2. **Undo** - undo and redo on document changes
