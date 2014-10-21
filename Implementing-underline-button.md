@@ -158,6 +158,6 @@ Done.
 
 In this entry we followed how to implement underline property modification for uEdit. In the same manner you can implement any text property change. Other changes are possible on the document, normally done directly on the document object model instead of using convenience methods from the uEdit object.
 
-A complete example of this, adding a small `underline` button at the bottom of the window, exists [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Manipulation).
+A complete example of this, adding a small **underline** button at the bottom of the window, exists [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Manipulation).
 
 Next we will look into how to implement ADOR values preview with uEdit.
