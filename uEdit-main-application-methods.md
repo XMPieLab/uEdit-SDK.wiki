@@ -122,4 +122,34 @@ The `enterPage` event is fired when the page in view is changed, and provides th
 
 # Viewing modes
 
-uEdit provides two viewing modes. The normal view mode shows the page
+uEdit provides two viewing modes. The 'normal' view mode shows the page with all guides and box frames and indicators like font missing indication. The 'preview' view mode emulates how the page would look in print, removing all those indications. You can toggle between them by using `setViewMode`. The following code shows an implementation of a button that toggles between the states:
+
+```javascript
+$('#btn-showpreview').click(function()
+{
+    var $self = $(this);
+    if($self.hasClass('btn-img-off'))
+        uEditObject().setViewMode('normal');
+    else
+        uEditObject().setViewMode('preview');
+    $self.toggleClass('btn-img-off')
+});
+```
+
+The code implements the click event of the button to do this:
+Use the existance of `btn-img-off` to realize the current state. If on, then set the mode to `normal`, otherwise set it to `preview`. All using `setViewMode` with the name of the view mode. Also toggle the class, to indicate the state change - it will also change the view of the button.
+
+An alternative method to check the current state would be to look at uEdit state, using the following code:
+```javascript
+uEditObject().getDocumentView().options.viewMode
+```
+The code gets the document view and looks at its options object, for the member `viewMode`.
+
+The document view is an object in the uEdit application which holds the representation of the current displayed document. We'll deal with it later. At this point just take it as the source for the `viewMode` data, in case that you need it.
+
+
+# Example and next
+
+A ready example implementing the activities discussed in this entry is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application). Instructions for activating it are the same are previous entries. The XLIM document loaded has now 2 pages, so that you can see how movement between pages works. Also you can select boxes and move them around, resize and rotate them, or type text in the text boxes to check out the undo/redo functionality.
+
+Next we will look into implementing GUI for making actual document changes in [[Implenting Underline button]].
