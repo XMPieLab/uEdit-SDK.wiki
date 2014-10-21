@@ -60,7 +60,7 @@ Based on that, the attribute `disabled` is either added or removed from the butt
 
 # Changing the underline property of the selected text
 
-You can change the properties of the current selection by using the `applyTextOverridesOnSelection` of uEdit. This is a convenience method that accepts a `UEditTextProperties` object, that can contain definitions of one or more text properties, like font size, color, underline, etc, and set it up on the current text selection. It works both if part of the text is selected, or that the box is selected, or event if the selection is collapsed. In case the text selection is collapsed, the next typed character will accept the properties that were provided to the method.
+You can change the properties of the current selection by using the `applyTextOverridesOnSelection` method of uEdit. This is a convenience method that accepts a `UEditTextProperties` object, that can contain definitions of one or more text properties, like font size, color, underline, etc, and set it up on the current text selection. It works both if part of the text is selected, or that the box is selected, or event if the selection is collapsed. In case the text selection is collapsed, the next typed character will accept the properties that were provided to the method.
 
 It is called a convenience method because it is targeted directly for simplifying setting properties on the current selection. You can change the properties of any part of the text, whether it is selected or not. You can add and remove text programtically. However, this requires deeper knowledge of how text works in uEdit. Changing the text that is selected is *luckily* simpler.
 
