@@ -1,3 +1,7 @@
+Welcome to the *Getting Started* track. Follow steps 1 to 6, to learn about setting up uEdit as part of your application. The track will go through setting up uEdit, loading documents to it, creating buttons to edit the document and previewing ADORs in the document.
+
+# uEdit plugin
+
 uEdit is implemented as a [jQuery](http://jquery.com/) plugin that transforms a plain HTML DIV element into a document editor. You can assign uEdit to one or more DIVs, depending on how many editors you want on your page. Once it is set up, you can create or load documents to it.
 
 This chapter will follow the steps for the initial setup of uEdit. 
