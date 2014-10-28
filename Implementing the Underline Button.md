@@ -160,4 +160,4 @@ In this entry we followed how to implement the underline property modification f
 
 A complete example of this, adding a small **underline** button at the bottom of the window, exists [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Manipulation).
 
-Next we will look into how to implement ADOR values preview with uEdit.
+Next we will look into how to implement ADOR values preview with uEdit in [[ADORs Preview]].
