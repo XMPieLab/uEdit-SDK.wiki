@@ -1,14 +1,14 @@
 A uEdit document or a XLIM file will normally contain references to XMPie ADORs. ADORs are variables that are placed in a document instead of static property values. For example, an image ADOR being would be a place holder placed on an image box to mark a variable image, instead of an actual image reference. Using ADORs in a document make sense in either of the following scenarios:
 
 1. **Personalization** - ADOR represents a personalized value for a recipient. Normally at the application handling a document with ADORs there would be a notion of a list of recipients, where for each recipient there is a different ADOR value, which marks personalized data. The document is expected to change when the specific recipient values are applied to it, where each ADOR is populated with the personalized data.
-2. **Customization** - ADORs may instead represent a customization place holder, that an external application would like a user to fill through its GUI, instead of making an edit in the actual document via uEdit. For example, a Dial may be used to allow a selection of a single text value out of a drop down of texts which are intended to be used in a document through utilizing a specific ADOR.
+2. **Customization** - ADORs may instead represent a customization place holder, that an external application would like a user to fill through its GUI, instead of making an edit in the document through uEdit canvas. For example, a Dial may be used to allow a limited selection text values for a certain text area in the document. Customization values may also represent values that are constant for a specific production for a full list of recipients based on user selection.
 
 The two purposes may be combined, where some ADORs in the document are meant to be personalized, and some may be the target for customization.
 
 uEdit provides a mechanism to preview a document with ADOR values. uEdit follows in its implementation a similar path to uCreate Print and allows the user to provide a list of "recipients", and to describe for each "recipient" the ADOR values.
-uEdit will then allow the user to move between the recipient records and preview the document as it would seem with the relevant recipient ADOR values.
+uEdit will then allow the user to flip between the recipient records and preview the document as it would seem with the relevant recipient ADOR values.
 
-This entry will deal with the relevant mechanisms in uEdit that implement the preview. A complete example is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/ADORs%20Preview). The example builds on previous examples in the Getting Started route and adds 3 buttons - show preview values and show default values, as well as move up and down in the records list.
+This entry will deal with the relevant mechanisms in uEdit that implement the preview. A complete example is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/ADORs%20Preview). The example builds on previous examples in the *Getting Started* track and adds 3 buttons - show preview values and show default values, as well as move up and down in the records list.
 
 # ADORs preview features
 
