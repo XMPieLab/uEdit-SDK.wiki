@@ -36,7 +36,7 @@ Use these links to get information about uEdit:
 - Getting started with uEdit
     - [uEdit Setup](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-1:-uEdit-Setup) - How to setup a web page with uEdit
     - [Setting Up Documents](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-2:-Setting-Up-Documents) - Creating, Loading, Saving and documents in uEdit
-    - [[Referring to Document Resources]] - Letting uEdit know about images and fonts
+    - [Referring to Document Resources](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-3:-Referring-to-Document-Resources) - Letting uEdit know about images and fonts
     - [[uEdit main application methods]] - Zooming, Undo/Redo, go to page and other general application activities
     - [[Implementing the Underline Button]] - Implementing a control that edits the document
     - [[ADORs Preview]] - Setup ADORs Preview for dynamic documents
