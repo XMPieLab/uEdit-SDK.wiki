@@ -67,7 +67,7 @@ $(document).ready(function()
 The call to `UEdit` was provided with the width and height required for the uEdit main canvas - 700 X 500. There are other options that you can place in the parameter passed to uEdit. They are discussed in the uEdit object reference.
 
 Done!     
-At this point you should see a large gray area in your web page. Continue to [[Setting Up Documents]] to see how to create a new document in uEdit or load a XLIM file to it.
+At this point you should see a large gray area in your web page. Continue to [[Getting Started 2: Setting Up Documents]] to see how to create a new document in uEdit or load a XLIM file to it.
 
 # A ready example
 
