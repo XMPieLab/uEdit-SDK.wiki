@@ -113,7 +113,7 @@ The code loads the file at `./document/basic.xlim` to uEdit, by using the AJAX i
 
 the `$.ajax` success handler uses `setupFromXLIM` with the response text. Prior to that it does two other things:
 
-1. `setupContentReferences` is called. This method should set up any references to external files that the document uses. This will include fonts and images. The UEditDocument uses the XLIM names to name documents and fonts, however, they must be mapped to actual files in order to be used. In this method (in the example), the relevant associations for the loaded XLIM file are defined. Setting up references will be discussed  later in [[Referring to document Resources]].
+1. `setupContentReferences` is called. This method should set up any references to external files that the document uses. This will include fonts and images. The UEditDocument uses the XLIM names to name documents and fonts, however, they must be mapped to actual files in order to be used. In this method (in the example), the relevant associations for the loaded XLIM file are defined. Setting up references will be discussed  later in [[Getting Started 3: Referring to Document Resources]].
 2. `documentReady` event handler is set up to fit the document using `fitToPage`, as it was with the case of document creation. The event handler is set up using the jQuery representation of the uEdit object and the standard `.one` jQuery function, to set up a one-time handler.
 
 As with the case of a setting up the document directly, then once a document is associated it is possible to access it via uEdit `getDocument` method.
