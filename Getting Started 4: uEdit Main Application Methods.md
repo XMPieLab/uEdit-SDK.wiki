@@ -154,4 +154,4 @@ The document view is an object in the uEdit application which holds the represen
 
 A ready example implementing the activities discussed in this entry is available [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/General%20application). Instructions for activating it are the same as in the previous entries. The XLIM document loaded has 2 pages, so that you can see how movement between pages works. Also, you can select boxes and move them around, resize and rotate them, or type text in the text boxes to check out the undo/redo functionality.
 
-Next we will look into implementing GUI for making actual document changes in [[Implementing the Underline Button]].
+Next we will look into implementing GUI for making actual document changes in [[Getting Started 5: Implementing the Underline Button]].
