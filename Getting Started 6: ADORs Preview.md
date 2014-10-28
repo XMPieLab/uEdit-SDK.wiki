@@ -74,7 +74,7 @@ uEditObject().addTextFileMapping('welcome.txt','./document/Assets/welcome.txt');
 There is also a `setTextFileMappingMethod` that can be used as an alternative method to provide text file mapping. It accepts a single parameter which is a function that maps file name to a text file URL.
 
 
-# API for Previewing recipient records 
+# API for previewing recipient records 
 
 To turn on ADORs preview use the uEdit object method `showPreviewValues`. The values for the current record will be then populated in the document. 
 
