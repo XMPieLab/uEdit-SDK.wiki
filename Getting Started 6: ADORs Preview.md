@@ -56,7 +56,7 @@ Adding preview data is possible at any stage in uEdit.  In the example it is don
 
 # Setting up asset references
 
-Both text file and images ADORs refer to files. We already saw how to setup file references for images in uEdit through the `addImageMapping` and `setImageMappingMethod` mechanisms in [Referring to Document Resource - mapping images](https://github.com/XMPieLab/uEdit-SDK/wiki/Referring-to-Document-Resources#mapping-images). Something similar should happen for text files. The following sets up images and text files for preview:
+Both text file and images ADORs refer to files. We already saw how to setup file references for images in uEdit through the `addImageMapping` and `setImageMappingMethod` mechanisms in [Referring to Document Resource - mapping images](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-3:-Referring-to-Document-Resources#mapping-images). Something similar should happen for text files. The following sets up images and text files for preview:
 
 ```javascript
 // add image mapping for the image assets
