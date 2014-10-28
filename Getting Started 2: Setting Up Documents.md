@@ -202,4 +202,4 @@ Note that most of the times saving a XLIM document is a very quick action. Hence
 [here](https://github.com/XMPieLab/uEdit-SDK/tree/master/Document%20Setup/complete) you can find an example implementation for all that was discussed in this chapter. It shows a page that creates a new document, loads a XLIM file and dumps the saved content to the console. To operate it, download the sample folder, and place the uEdit folder in it. Note that due to Cross Domain restrictions, you cannot run this sample by just clicking index.html. You will have to set it up as a website. The sample comes with a setup for nodeJS. If you have node, run in command line `npm install` and then run `node server.js`. Then browse to http://localhost:8080 to see the sample web page.
 
 
-Next we will explain how to reference images and fonts to be used in the XLIM document. here - [[Referring to document Resources]].
+Next we will explain how to reference images and fonts to be used in the XLIM document. here - [[Getting Started 3: Referring to Document Resources]].
