@@ -14,7 +14,7 @@ The uEdit product folder contains the required materials for the uEdit plugin. I
 The first step to incorporating uEdit into your website would be to place this folder somewhere in your website.   
 In the code examples, we will assume that you placed it in the root of your website.
 
-## Setup Script and Style Sheet References
+## Set Up Script and Style Sheet References
 
 In the webpage that is intended to display uEdit, perform the following steps:
 
@@ -33,7 +33,7 @@ In the webpage that is intended to display uEdit, perform the following steps:
 <script src="UEdit/UEdit/output/UEdit.min.js"></script>
 ```
 
-## Setup Cursor References
+## Set Up Cursor References
 
 In order for Internet Explorer to show special cursors used in uEdit, you should include the following definitions in your website style sheet:    
 ```css
