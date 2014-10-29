@@ -8,7 +8,7 @@ This chapter will follow the steps for the initial setup of uEdit.
 
 # Setting up uEdit
 
-## Place the uEdit folder in your website
+## Place the uEdit Folder in Your Website
 
 The uEdit product folder contains the required materials for the uEdit plugin. It contains scripts, style sheets, cursors and fonts used in uEdit.
 The first step to incorporating uEdit into your website would be to place this folder somewhere in your website.   
