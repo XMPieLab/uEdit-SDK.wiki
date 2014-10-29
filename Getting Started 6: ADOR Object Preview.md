@@ -98,7 +98,7 @@ $(uEditObject()).one('documentPreview',function() {
 }
 ```
 
-# Late Edits for ADOR Object values
+# Late Edits for ADOR Object Values
 
 When using ADOR Objects as customization values (Dials) you will normally want to change the previewed ADOR Object value and refresh the document.   
 You can do this by changing the ADOR Object values in the `values` array, and then calling `showPreviewValues` to refresh the view.
