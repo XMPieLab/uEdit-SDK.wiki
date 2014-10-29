@@ -1,4 +1,4 @@
-Welcome to the *Getting Started* track. Follow steps 1 to 6, to learn about setting up uEdit as part of your application. The track will go through setting up uEdit, loading documents to it, creating buttons to edit the document and previewing ADORs in the document.
+Welcome to the *Getting Started* track. Follow steps 1 to 6, to learn about setting up uEdit as part of your application. The track will go through setting up uEdit, loading documents to it, creating buttons to edit the document and previewing ADOR Objects in the document.
 
 # uEdit Plug-in
 
