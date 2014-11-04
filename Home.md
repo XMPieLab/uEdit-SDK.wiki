@@ -40,3 +40,4 @@ Use these links to get information about uEdit:
     - [uEdit main application methods](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-4:-uEdit-Main-Application-Methods) - Zooming, Undo/Redo, go to page and other general application activities
     - [Implementing the Underline Button](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-5:-Implementing-the-Underline-Button) - Implementing a control that edits the document
     - [ADORs Preview](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-6:-Previewing-ADOR-Objects) - Setup ADORs Preview for dynamic documents
+- [[UEdit Canvas]] - User interaction on the uEdit canvas, and how to customize it
