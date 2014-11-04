@@ -1,4 +1,4 @@
-Apart from viewing a loaded document the user may interact with uEdit canvas. Any interaction with the canvas modifies the presented `UEditDocument` object and the change is reflected back to the canvas. This means that when dragging a box you are actually changing the box document object, and the change that you see is a response to that change. This allows Model/View separation which translates to simple tracking of document changes.
+Apart from viewing a document the user may interact with uEdit canvas to modify it. Any interaction with the canvas modifies the presented `UEditDocument` object and the change is reflected back to the canvas. This means that when dragging a box you are actually changing the box document object position coordinates, which is reflected back to the canvas and is what you see. This allows Model/View separation which translates to simple tracking of document changes.
 
 This topic discusses the available interaction and what options are available to customize it.
 
