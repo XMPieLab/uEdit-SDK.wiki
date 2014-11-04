@@ -8,16 +8,16 @@ When using the mouse, a user may do the following:
 
 * Select a box by clicking on it
 * Drag a selected box to move it
-* Resize a box frame by dragging a Resize handle. Resize handles are small rectangular shapes placed on the selection frame in its 4 corners and 4 edges centers.
-    * When dragging it is possible to also press Shift to resize in a manner that maintains width and height ratios.
-    * When dragging a box that contains an image it is possible to press Ctrl/Meta, which would result in resizing of both the frame and its content.
+* Resize a box frame by dragging a Resize handle. Resize handles are small rectangular shapes placed on the selection frame at its 4 corners and 4 edges centers.
+    * When dragging it is possible to also press `Shift` to resize in a manner that maintains width and height ratios.
+    * When dragging a box that contains an image it is possible to press `Ctrl/Meta`, which would result in resizing of both the frame and its content.
 * Rotate a box. This is possible by hovering with the mouse around one of the corners Resize handles till the mouse shows a rotation icon, and then dragging in the desired direction.
-    * Pressing shift while rotating will force rotation to happen in changes of 45 Degrees.
+    * Pressing `Shift` while rotating will force rotation to happen in changes of 45 Degrees.
 * Double clicking a box that contains an image will cause the selection to move to the image box. This allows now rotating, resizing and moving the image inside its frame in the same manner as one interacts with the box.
 * Double clicking a text box will enter a mode of editing the text of the box. clicking outside the box will exit text editing
 * Clicking on a text box linking handles (one on the top area of the left edge, and one on the botto are of the right edge) will allow linking the text box to another one and so having the text flow between them. Pressing *Escape* after entering link mode will cancel the activity.
 
-When performing any of the mouse actions that change the frame (rotate, resize, move) then while the mouse button is down only the selection frame will carry out the action. For example, when resizing a box while dragging then only the selection box will be resized. It is only when the mouse button is back up that the action is carried out on the actual frame. For lines (line boxes) the action is carried out also on the line frame (not just on the selection). This behavior allows the user to compare the new state to the old state. When resizing a text box it will also save on performance as otherwise the text box recomposes according to the current box size for each step of the dragging. This behavior may be customized to carry out true resize on the frame in some cases.
+When performing any of the mouse actions that change the frame (rotate, resize, move) then while the mouse button is down only the selection frame will carry out the action. For example, when resizing a box while dragging then only the selection box will be resized. It is only when the mouse button is released that the action is carried out on the actual box. For lines (line boxes) the action is carried out also on the line frame (not just on the selection). This behavior allows the user to compare the new state to the old state. When resizing a text box it will also save on performance as otherwise the text box recomposes according to the current box size for each step of the dragging. This behavior may be customized to carry out true resize on the frame in some cases.
 
 ## Customizing mouse actions
 
@@ -43,14 +43,14 @@ that are not lines. If `false` - frame is always rotated with the selection fram
 
 ## Customizing the selection frame
 
-While there is no direct API to customizing the selection frame, you can access and manipulate it through its HTML implementation. The container object for the selection frame can be identified by its class name - `UEdit-selection-frame`. Modifying it, responsibly, is possible. Note that the element is created once when uEdit is instantiated, and not destroyed later. However, handles on top of it move as the boxes dimensions are different. 
+While there is no direct API for customizing the selection frame, you can access and manipulate it through its HTML implementation. The container object for the selection frame can be identified by its class name - `UEdit-selection-frame`. Modifying it, responsibly, is possible. Note that the element is created once when uEdit is instantiated, and not destroyed later. However, handles on top of it move as the boxes dimensions are different. 
 
-Considering the type of customization that you wish to create you may want to track the selection changes. Do this by listening on the `itemSelected` event of uEdit (via `$(uEditObject()).on('textSelected',handler)`). At the point when the event is triggered, the selection frame is already adapted to the selected box (for example, its dimensions are the dimensions of the box). 
+Considering the type of customization that you wish to create you may want to track the selection changes. Do this by listening on the `itemSelected` event of uEdit (via `$(uEditObject()).on('itemSelected',handler)`). At the point when the event is triggered, the selection frame drawing adaptation by uEdit is already complete, so you can customize the selection there and override it.
 
 # Touch actions
 
-uEdit supports several touch events to allow mobile/touch devices interaction. Mostly it follows similar activities to the mouse events. The following details differences:
-* Tap is for selection. Tapping quickly twice is like double click.
+uEdit supports several touch events to allow mobile/touch devices interaction. The implementation follows similar activities to the mouse events. The following details differences:
+* Tap is for selection. Tapping twice quickly is like double click.
 * Pinching the canvas in or out will zoom in or out.
 * Rotating boxes is done using rotation gesture - with two fingers performing a clockwise or anti-clockwise motion.
 
@@ -90,4 +90,4 @@ $('#uedit-control').UEdit({
                         });
 ```
 
-(the values to the keys are meaningless. The object is used as a set). The key codes are the same as the jQuery 'which' attribute. See [here](http://api.jquery.com/event.which/) for documentation.
+(the values to the keys are meaningless. The object is used as a set). The key codes are the same as the jQuery `which` attribute. See [here](http://api.jquery.com/event.which/) for documentation.
