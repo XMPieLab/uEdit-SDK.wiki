@@ -13,7 +13,7 @@ When using the mouse, a user may do the following:
     * When dragging a box that contains an image, it is possible to press `Ctrl/Meta`, which would result in resizing of both the frame and its content.
 * **Rotate a box**. First hover over the box until the resize handles around it are displayed. Position the cursor slightly outside one of the corner resize handles until the Rotate icon is displayed. Click the mouse and move in the direction in which you want to rotate your object. When satisfied, release the mouse button. 
     * Pressing `Shift` while rotating will force rotation to happen in changes of 45 degrees.
-* **Rotate, resize and move an image inside its frame** by double-clicking a box that contains an image. This will move the selection inside the image box and allow to rotate, resize and move the image inside its frame in the same manner as one interacts with the box.
+* **Rotate, resize and move an image inside its frame**. Double-clicking a box that contains an image will move the selection inside the image box. This will allow you to rotate, resize and move the image inside its frame in the same manner as one interacts with the box.
 * **Edit the text inside the box** by double-clicking a text box. This will enter a text edit mode. Clicking outside the box will exit the text edit mode.
 * **Link the text box to another one** by clicking linking handles of a text box (one on the top area of the left edge, and one on the bottom area of the right edge). Linking text boxes to each other will allow the text to flow between them. Pressing *Escape* after entering the link mode will cancel the activity.
 
