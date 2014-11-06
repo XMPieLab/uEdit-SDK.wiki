@@ -6,16 +6,16 @@ This topic discusses the available user interaction and how to customize it.
 
 When using the mouse, a user may do the following:
 
-* **Select** a box by clicking it
-* **Drag** a selected box to move it
-* **Resize** a box frame by dragging a Resize handle. Resize handles are small rectangular shapes placed on the selection frame at its 4 corners and 4 edge centers.
+* **Select a box** by clicking it
+* **Move the selected box** by dragging it
+* **Resize a box** frame by dragging a Resize handle. Resize handles are small rectangular shapes placed on the selection frame at its 4 corners and 4 edge centers.
     * When dragging, it is also possible to press `Shift` to resize in a manner that maintains width and height ratios.
     * When dragging a box that contains an image, it is possible to press `Ctrl/Meta`, which would result in resizing of both the frame and its content.
 * **Rotate** a box. First hover over the box until the resize handles around it are displayed. Position the cursor slightly outside one of the corner resize handles until the Rotate icon is displayed. Click the mouse and move in the direction in which you want to rotate your object. When satisfied, release the mouse button. 
     * Pressing `Shift` while rotating will force rotation to happen in changes of 45 degrees.
-* Double-clicking a box that contains an image will cause the selection to move to the image box. This allows rotating, resizing and moving the image inside its frame in the same manner as one interacts with the box.
-* Double-clicking a text box will enter a mode of editing the text of the box. Clicking outside the box will exit the text edit mode.
-* Clicking linking handles of a text box (one on the top area of the left edge, and one on the bottom area of the right edge) will allow linking the text box to another one and so having the text flow between them. Pressing *Escape* after entering the link mode will cancel the activity.
+* **Rotate, resize and move an image inside its frame** by double-clicking a box that contains an image. This will move the selection inside the image box and allow to rotate, resize and move the image inside its frame in the same manner as one interacts with the box.
+* **Edit the text inside the box** by double-clicking a text box. This will enter a text edit mode. Clicking outside the box will exit the text edit mode.
+* **Link the text box to another one** by clicking linking handles of a text box (one on the top area of the left edge, and one on the bottom area of the right edge). Linking text boxes to each other will allow the text to flow between them. Pressing *Escape* after entering the link mode will cancel the activity.
 
 When performing any of the mouse actions that change the frame (rotate, resize, move), only the selectionframe will carry out the action while the mouse button is clicked. For example, when resizing a box while dragging, only the selection box will be resized. It is only when the mouse button is released that the action is carried out on the actual box. For lines (line boxes), the action is carried out also on the line frame (not just on the selection). This behavior allows the user to compare the new state to the old state. When resizing a text box, uEdit will also save on performance since, otherwise, the text box recomposes according to the current box size for each step of the dragging. This behavior may be customized to carry out true resize on the frame in some cases.
 
