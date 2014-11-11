@@ -42,4 +42,4 @@ Use these links to get information about uEdit:
     - [ADORs Preview](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-6:-Previewing-ADOR-Objects) - Setup ADORs Preview for dynamic documents
 - [[UEdit Canvas]] - User interaction on the uEdit canvas, and how to customize it
 - [[UEdit Objects Overview]] - Overview of the main elements added when including the uEdit javascript code
-- [[UEdit document model]] - uEdit document types and their structure
+- [[UEdit Document Model]] - uEdit document types and their structure
