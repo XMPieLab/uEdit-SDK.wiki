@@ -15,8 +15,8 @@ uEdit document model also implements XNIP file format objects. In addition to cr
 
 # XLIM2UEdit and UEdit2XLIM
 
-`XLIM2UEdit` implements a XLIM parser that creates a UEditDocument object that matches it.
-`UEdit2XLIM` can be used to write a XLIM string that represents a UEDitDocument.
+`XLIM2UEdit` implements a XLIM parser that creates a `UEditDocument` object that matches it.
+`UEdit2XLIM` can be used to write a XLIM string that represents a `UEditDocument`.
 The XLIM content is compatible with other elements of the XMPie eco-system, and so uEdit can be used as an online editor for XLIM files. Note, that the reader and writer are good also if not used as part of the uEdit jQuery plug-in, for cases when it is desirable by the application to create or parse XLIM files automatically.
 
 In addition to handling XLIM and `UEditDocument`, both `XLIM2UEdit` and `UEdit2XLIM` can handle the XNIP and `UEditRichtText` models, also providing the ability to create and save XNIP elements.
