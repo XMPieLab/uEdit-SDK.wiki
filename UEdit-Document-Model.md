@@ -17,3 +17,12 @@ The following structures exist in a `UEditDocument`:
 * **Layers** [`UEditLayer`] - Layers are document-wide objects that organize boxes in a z-order. Layers are ordered from bottom to top and any box in the document has a reference to one of them. In a layer, boxes have an internal z-order as well, which is implied by the order of the boxes in the boxes array on the page (which is ordered in z-order in itself). Layers can be turned on and off, this way implementing versioning in the document. A layer may contain a certain content setup targeted to one purpose, and another layer can contain another setup. Commonly visible layers can contain shared content. The layers of a document are available through its `layers` array. Each `UEditBox` object also has a reference to its layer through its `layer` member.
 * **Content Objects** [`UEditContentObject`] - Content objects are the personalization variables present in the document. A content object has a type signifying its content type - for example, image, text or style. A document holds a registry of the content objects used in it through its `contentObjectsDict` member, mapping a content object name to its respective object. The objects are normally used to determine the type of a content object where necessary. For example, to realize of an ADOR used in text is text ADOR or text file ADOR consult the `contentObjectsDict` of the document.
 * **SwatchList** [`UEditSwatchList`] - The colors used in a page to draw text, frames and fills are described through a swatch list. Each color used in the document has a matching `UEditSwatch` that describes both its RGB and CMYK values, to allow usage in different environments (e.g. uEdit and Print). The swatch list of a document is accsible through its `swatchList` member.
+
+# UEditRichText
+
+`UEditRichText` represented a rich text document. Such document is represented by XMPie XNIP format and may be used as rich text input for a text ADOR or text file ADOR in the XMPie echo system. The following diagram shows the different structures contained in `UEditRichText`:
+
+![UEditRichText members](https://raw.githubusercontent.com/XMPieLab/uEdit-SDK/master/Document%20Model%20Overview/UEditRichText%20model.png)
+
+The document model shares some members with `UEditDocument` - swatch list for colors, and the registry of content objects - with the same meanings.
+`UEditRichText` does not have pages or boxes as content, instead it has a single text object. It is accessible through the `rootText` member.
