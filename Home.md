@@ -43,3 +43,4 @@ Use these links to get information about uEdit:
 - [[UEdit Canvas]] - User interaction on the uEdit canvas, and how to customize it
 - [[UEdit Objects Overview]] - Overview of the main elements added when including the uEdit javascript code
 - [[UEdit Document Model]] - uEdit document types and their structure
+    - [[UEdit Document Model Objects]] - General notes on using the uEdit document model objects. Methods, Properties and Events
