@@ -70,7 +70,6 @@ Some properties of the document model objects are implemented as JavaScript arra
 
 It is possible to manipulate those collections, mostly implemented as arrays, to add or remove items, or change their order where makes sense. **HOWEVER**, it is important to note that if this is done directly on the property  using the regular JavaScript commands, that change will not be recognized by the uEdit application, as such direct changes are do not cause events to be triggered. This method is therefore highly discouraged. Instead, there are always be methods in the relevant object for either adding, removing or changing the order of a subordinate object in a collection. Use them, and this will result in proper triggering of relevant events and proper response of uEdit.
 
-
 # Locks
 
 uEdit defines locks on some features. For example, a lock can be defined so that box movement is prohibited. You should note that while the locks data is maintained at the document model object (for example, in a `UEditDocument ` or `UEditBox` objects have a member named `lockFlags`) the locking implementation is NOT handled in the document model. Rather, where relevant, it is handled by the uEdit application objects (views), or should be handled by the container application, where makes sense.   
