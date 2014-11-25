@@ -27,7 +27,7 @@ The spreads of the document are available through the `spreads` collection of a 
 
 ## UEditSpreadView, UEditDocumentView and lock aware methods
 
-`UEditSpreadView` is a type used in uEdit application to represent the application appearance and behavior of a `UEditSpread`. It is mostly not interesting to an API user, other than its *lock aware* methods. These methods implement matching methods on `UEditSpread` but adhere to locks. For example, if `insertPage` is called on `UEditSpread` it is allowed always and the page is inserted. However, if it is called on `UEditSpreadView` and there's a `LockFlags.kPageCreate` active on the document, it will not be carried out.
+`UEditSpreadView` is a type used in uEdit application to represent the application appearance and behavior of a `UEditSpread`. It is mostly not interesting to an API user, other than its *lock aware* methods. These methods match similar methods on `UEditSpread` but adhere to locks. For example, if `insertPage` is called on `UEditSpread` it is allowed always and the page is inserted. However, if it is called on `UEditSpreadView` and there's a `LockFlags.kPageCreate` active on the document, it will not be carried out.
 
 To get a `UEditSpreadView` for a `UEditSpread` object of the document displayed in uEdit use the `findSpreadView` method of `UEditDocumentView`. For example, the following gets the spread view for the first spread:
 
