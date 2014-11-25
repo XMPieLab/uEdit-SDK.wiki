@@ -2,7 +2,7 @@ Spreads, Pages and Layers are document objects that are used for placing graphic
 
 The following explains about the uEdit object model objects representing spreads, pages and layers. To demonstrate some of the activities we will add to the tutorial sample (from [getting started](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-1:-Setting-Up-uEdit)) two buttons. One for adding a page, and one for adding a text box to a page.
 
-# UEditSpread
+# Spreads and UEditSpread
 
 The `UEditSpread` type represents the spreads of a uEdit document. A spread has the following main properties:
 
