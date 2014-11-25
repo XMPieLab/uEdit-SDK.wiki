@@ -28,7 +28,7 @@ Decoupling between the triggering action and the view response in this manner al
 
 # Events
 
-Use the following methods to listen and stop listening on an event:
+All document model objects provide interface for listening to events that they trigger. the following lists the relevant methods available with each object:
 
 1. `listen(eventname,eventhandler)` - listen to an event. `eventhandler` is a function that will be called any time the event `eventname` is triggered on the object. The function in `eventhandler` should accept two parameters. The first is an object containing parameters for the event. The parameters are completely dependent on the event that is listened to. The second parameter provides the event name. This is useful for event handlers that handle multiple events. `eventname` can be of the form eventname.namespaces.othernamespace (e.g. `layerAdded.xshandler.xs`) to allow identifying different handlers. Note that as oppose to jQuery, calling listen withe the same namespaces name will cause a *replacement* of the previous handler of the same name.
 2. `unlisten(eventname)` - stop listening to an event. `eventname` is the name of the event to stop listening to. It should be the same name passed in `listen` to remove the right handler. Using name spacing in the event names will allow you to differentiate various handlers of the same event.
