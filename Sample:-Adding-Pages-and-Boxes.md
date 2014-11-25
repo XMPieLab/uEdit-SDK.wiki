@@ -49,3 +49,84 @@ uEditObject().goToActualPage(currentPageIndex+1);
 which uses `goToActualPage` with the new page index (1 after the current). `goToActualPage` is used as we are using the page index in the actual page list, as oppose to basing our index only on visible pages (in which case we would use `goToPage`).
 
 You can find the complete code for this addition [here](https://github.com/XMPieLab/uEdit-SDK/blob/master/Spreads%20Pages%20and%20Layers/main.js#L329)
+
+
+## Adding a Text Box
+
+Now let's add a text box. We will add a text box to the current page. After the box is added we will focus on it, and enter directly into editing it, so you can type right after adding the box.
+
+We will do it following these stages:
+
+1. Create a box object, define its dimensions and position on the page. Set its type to text.
+2. Attach the box to the current page.
+3. Set its layer to be the top layer, so this will be the top box on the page.
+4. Create a text segment that will function as this text box text content. Add it to the document
+5. Setup the new box as its frame, which would now make it a text box for this text.
+6. focus on the box, select it, and enter into text edit mode on it.
+
+ok.
+
+First, let's create the box. Use this code:
+
+````javascript
+var newBox = new UEditBox();
+newBox.width = newBox.height = 200;
+newBox.left = newBox.top = 0;
+newBox.type = UEditBox.eTypeText;
+````
+
+The box object is created with a `new` command. Then The width and height are set to 200, and its position 0,0, which is the page top left. Its type is set to UEditBox.eTextType, making it a text box. We should still attach it to an actual text stream. The reason a text box does not automatically get a text stream is that text stream is an independent entity. This is because, potentially, a text stream may flow between multiple boxes. As such it is own by none but the document. All text streams in the document may be accessed directly through the `texts` member of the document obejct.
+
+Next, we'll attach the box to the current page:
+
+````javascript
+uEditObject().getDocument().getPages()[uEdit.getActualPageInView()].attachBox(newBox);
+````
+
+We simply grab the current page in view and grab the page object from getPages.   
+Note that the page does not yet have a layer reference which sets its z-order position. So we need to add a reference. For this we'll take the top layer and set it as the box layer:
+
+````javascript
+newBox.layer = getTopVisibleLayer(theDocument);
+````
+
+`getTopVisibleLayer` loops the layers of the document from top to bottom looking for the first one that is visible. You can find the code [here](https://github.com/XMPieLab/uEdit-SDK/blob/master/Spreads%20Pages%20and%20Layers/main.js#L382).
+
+Now, setup a text stream, add it to the document and add the new box as a frame for this text:
+
+````javascript
+var newText = new UEditText();
+theDocument.appendText(newText);
+newText.appendFrame(newBox);
+````
+
+And, to finish, we'll enter editing mode on the box. focus on it, select it and enter the edit mode:
+````javascript
+uEditObject().focusOnBox(newBox,true);
+uEditObject().select(newBox);
+uEditObject().getDocumentView().startTextEditModeOnSelection();
+````
+
+`focusOnBox` makes sure a box is in view. Passing `true` as the second parameter will avoid also zooming the view so the box fills it.    
+`select` with a box parameter selects a box. Pass null to deselect.    
+`getDocumentView().startTextEditModeOnSelection()` starts text editing on the current selected box.
+
+Nearly done. Since multiple functions are carried out on the document This will result in multiple "undo" steps. This will not do as we would like this action of adding a box to be undone in a single "undo" click. To do this we need to start an undo transaction at the beginning of our code, and end it when done. We do this by placing the next line before the document changes:
+
+````javascript
+uEditObject().getUndoService().pushUndoTransaction('add text box');
+````
+
+The parameter passed to `pushUndoTransaction` is the name of the undo step. This is useful if you want to display names for undo steps, like in an undo menu.
+
+After everything is done pop the undo transaction to finalize this single undo step:
+
+````javascript
+uEditObject().getUndoService().popUndoTransaction();
+````
+
+
+That's it!
+
+For the full code of adding the box refer to [here](https://github.com/XMPieLab/uEdit-SDK/blob/master/Spreads%20Pages%20and%20Layers/main.js#L349).
+
