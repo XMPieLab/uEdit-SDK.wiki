@@ -83,7 +83,7 @@ Next, we'll attach the box to the current page:
 uEditObject().getDocument().getPages()[uEdit.getActualPageInView()].attachBox(newBox);
 ````
 
-We simply grab the current page in view and grab the page object from getPages.   
+We simply grab the current page in view and grab the page object from `getPages`.   
 Note that the page does not yet have a layer reference which sets its z-order position. So we need to add a reference. For this we'll take the top layer and set it as the box layer:
 
 ````javascript
