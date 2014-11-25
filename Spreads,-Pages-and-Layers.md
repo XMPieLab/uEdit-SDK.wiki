@@ -7,7 +7,7 @@ The following explains about the uEdit object model objects representing spreads
 The `UEditSpread` type represents the spreads of a uEdit document. A spread has the following main properties:
 
 1. `pages` (array of `UEditPage`) - pages of the spread. In XLIM implementations there is just one page per spread.
-2. `master` (`UEditMaster`) - reference to the master spread. The master spread determines the spread pages width and height, as well as margin dimensions
+2. `master` (`UEditMaster`) - reference to the master spread. The master spread determines the spread pages width and height, as well as margin dimensions.
 3. `madiaValue`,`mediaADOR` (`string`) - for later printing, setting this up will determine a particular media for this spread to be printed on. `mediaValue` is the static or current value for this spread media. To setup variable media use `mediaADOR` and set it up with the matching ADOR name. If `mediaADOR` is setup to a valid ADOR name, then `mediaValue` will have the previewed value for the current record.
 4. `visibilityADOR` (`string`), `visible` (`boolean`) - Visibility ADOR may be assigned to a spread to make it turn on and off between recipients. When used `visible` property will have its current visibility indication.
 
