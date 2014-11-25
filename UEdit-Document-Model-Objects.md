@@ -1,4 +1,4 @@
-uEdit document model provides the necessary functionality for handling UEdit documents. UEdit documents are those that are read from and written to XLIM or XNIP files, as well as being edited in uEdit application. The various objects in the document model - pages, boxes, text etc. - have many common features, in terms of the programmer would communicate with them.
+uEdit document model provides the necessary functionality for handling UEdit documents. UEdit documents are those that are read from and written to XLIM or XNIP files, as well as being edited in uEdit application. The various objects in the document model representing pages, boxes, text etc. have many common features, in terms of the programmer would communicate with them.
 This entry provides information about these common features. specifically:
 
 - Relationship between the document model and uEdit application
