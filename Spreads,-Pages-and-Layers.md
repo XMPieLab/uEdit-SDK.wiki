@@ -1,6 +1,6 @@
 Spreads, Pages and Layers are document objects that are used for placing graphics on them. Spreads provides visual collection of pages that are meant to be placed side by side. Pages, in uEdit, are the actual containers of the graphics. Layers are logical collections of document graphics that can be visible or invisible. When a layer is invisible, all elements included in it become invisible. This allows the user to implement themes or versioning very easily.
 
-The following explains about the uEdit object model objects representing spreads, pages and layers. To demonstrate some of the activities we will add to the tutorial sample (from [getting started](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-1:-Setting-Up-uEdit)) two buttons. One for adding a page, and one for adding a text box to a page.
+The following explains about the uEdit object model objects representing spreads, pages and layers. To demonstrate the related functionality we will add to the tutorial sample (from [getting started](https://github.com/XMPieLab/uEdit-SDK/wiki/Getting-Started-1:-Setting-Up-uEdit)) two buttons. One for adding a page, and one for adding a text box to a page.
 
 # Spreads and UEditSpread
 
