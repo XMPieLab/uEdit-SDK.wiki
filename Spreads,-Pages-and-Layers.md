@@ -112,4 +112,34 @@ $(uEditObject).on('enterPage',function(inEvent,inPageVisibleIndex,inTotalVisible
 ````
 The code sample writes to the browser console the index of the current page out of total pages. The index and pages count is according to visible pages. This means that if some spreads are invisible it will exclude them from counting.
 
+# Layers and UEditLayer
 
+The Layers of a document are stacked one on top of the other. Each box in each page has a layer that it is attached to. The layer relation determines both whether this box is visible or not, per the layer visibility status, and its Z order. All boxes in a given layer are on top of all boxes in lower layers. In the layer the order of boxes is according to their order in the page array. 
+
+The object representing a layer in uEdit is `UEditLayer`. Its main properties are:
+
+1. `name` - Name of layer. For purposes of display in a given layers list.
+2. `color` - The color of the layer. Determines the color of the frames of the boxes that are on top of it as well as the color of the selection box when a box is selected. The value is of type `XLIMColor`.
+3. `visible` - Determines whether the layer is visible or not. This may be statically set, or when in preview determined by its ADOR.
+4. `adorName` - name of ador that controls this layer visibility status. When not null or empty, and in preview this will provide a value to `visible`.
+
+To assign a box to a layer set the box object (`UEditBox`) `layer` member to one of the layer objects of the document. Use the same method to move an object between layers.
+
+## Layers list manipulation
+
+The layers list is owned by the document object (`UEditDocument`), through its `layers` array member.    
+You can add new layers by creating a new `UEditLayer` object and using either `appendLayer(inLayer)` or `insertLayer(inLayer,inIndex)` to add it to the page. Like this:
+
+````javascript
+var layer = new UEditLayer();
+layer.name = 'layer 1';
+layer.color = new XLIMColor(UXLIMAttribute.eColor, null, false, XLIMColor.eGreen);
+uEditObject().getDocument().insertLayer(layer,0);
+````
+
+The above code creates a new green layer with the name of `layer 1`, and attaches it to the document currently displayed in uEdit as the lowest layer (0).
+
+Further manipulation of the layers list of a document should not be carried out directly on the layers array. Rather use these methods of `UEditDocument`:
+
+1. `moveLayer(inLayer,inLayerToBeAfter)` - move a layer in the layers list. Provide the layer that is supposed to be after it as the 2nd parameter. Passing null there will place the layer on top.
+2. `deleteLayer(inLayer)` - delete a layer from the layers list.
