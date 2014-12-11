@@ -46,4 +46,5 @@ Use these links to get information about uEdit:
     - [[UEdit Document Model Objects]] - General notes on using the uEdit document model objects. Methods, Properties and Events
     - [[Spreads, Pages and Layers]] - How to access and manipulate the pages of the document, as well as the layers and spreads.
         - [[Sample: Adding Pages and Boxes]] - An example showing how to add pages and boxes to pages
-    - [[Boxes]] - General discussion of boxes. Boxes contain images, text and lines. 
+    - [[Boxes]] - General discussion of boxes. Boxes contain images, text and lines.
+    - [[Colors and Swatches]] - How to use colors in uEdit 
